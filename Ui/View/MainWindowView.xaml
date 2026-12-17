@@ -555,7 +555,8 @@
                 <Border Background="{DynamicResource LayerFillColorDefaultBrush}"
                         BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
                         BorderThickness="0,1,0,0"
-                        SnapsToDevicePixels="True">
+                        SnapsToDevicePixels="True"
+                        fluent:FluentMotion.VisibilityEntrance="Fade">
                     <Border.Style>
                         <Style TargetType="Border">
                             <Setter Property="Visibility" Value="Collapsed" />
@@ -570,7 +571,8 @@
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
-                    <ContentControl s:View.Model="{Binding ActiveServerViewModel}" />
+                    <ContentControl s:View.Model="{Binding ActiveServerViewModel}"
+                                    fluent:FluentMotion.ContentTransition="Entrance" />
                 </Border>
 
                     <!-- Settings Page Overlay with Fluent Fade + Subtle Slide -->
@@ -590,34 +592,28 @@
                                                     <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
                                                         <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Visible}" />
                                                     </ObjectAnimationUsingKeyFrames>
-                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.18">
-                                                        <DoubleAnimation.EasingFunction>
-                                                            <CubicEase EasingMode="EaseOut" />
-                                                        </DoubleAnimation.EasingFunction>
-                                                    </DoubleAnimation>
-                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="16" To="0" Duration="0:0:0.18">
-                                                        <DoubleAnimation.EasingFunction>
-                                                            <CubicEase EasingMode="EaseOut" />
-                                                        </DoubleAnimation.EasingFunction>
-                                                    </DoubleAnimation>
+                                                    <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity">
+                                                        <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                                                        <SplineDoubleKeyFrame KeyTime="0:0:0.17" Value="1" KeySpline="0.1,0.9,0.2,1.0" />
+                                                    </DoubleAnimationUsingKeyFrames>
+                                                    <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)">
+                                                        <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="14" />
+                                                        <SplineDoubleKeyFrame KeyTime="0:0:0.22" Value="0" KeySpline="0.1,0.9,0.2,1.0" />
+                                                    </DoubleAnimationUsingKeyFrames>
                                                 </Storyboard>
                                             </BeginStoryboard>
                                         </DataTrigger.EnterActions>
                                         <DataTrigger.ExitActions>
                                             <BeginStoryboard>
                                                 <Storyboard>
-                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14">
-                                                        <DoubleAnimation.EasingFunction>
-                                                            <CubicEase EasingMode="EaseIn" />
-                                                        </DoubleAnimation.EasingFunction>
-                                                    </DoubleAnimation>
-                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="10" Duration="0:0:0.14">
-                                                        <DoubleAnimation.EasingFunction>
-                                                            <CubicEase EasingMode="EaseIn" />
-                                                        </DoubleAnimation.EasingFunction>
-                                                    </DoubleAnimation>
+                                                    <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity">
+                                                        <SplineDoubleKeyFrame KeyTime="0:0:0.13" Value="0" KeySpline="0.7,0.0,1.0,0.5" />
+                                                    </DoubleAnimationUsingKeyFrames>
+                                                    <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)">
+                                                        <SplineDoubleKeyFrame KeyTime="0:0:0.13" Value="10" KeySpline="0.7,0.0,1.0,0.5" />
+                                                    </DoubleAnimationUsingKeyFrames>
                                                     <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
-                                                        <DiscreteObjectKeyFrame KeyTime="0:0:0.14" Value="{x:Static Visibility.Collapsed}" />
+                                                        <DiscreteObjectKeyFrame KeyTime="0:0:0.13" Value="{x:Static Visibility.Collapsed}" />
                                                     </ObjectAnimationUsingKeyFrames>
                                                 </Storyboard>
                                             </BeginStoryboard>
@@ -645,16 +641,14 @@
                                                     <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
                                                         <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Visible}" />
                                                     </ObjectAnimationUsingKeyFrames>
-                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.18">
-                                                        <DoubleAnimation.EasingFunction>
-                                                            <CubicEase EasingMode="EaseOut" />
-                                                        </DoubleAnimation.EasingFunction>
-                                                    </DoubleAnimation>
-                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="16" To="0" Duration="0:0:0.18">
-                                                        <DoubleAnimation.EasingFunction>
-                                                            <CubicEase EasingMode="EaseOut" />
-                                                        </DoubleAnimation.EasingFunction>
-                                                    </DoubleAnimation>
+                                                    <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity">
+                                                        <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                                                        <SplineDoubleKeyFrame KeyTime="0:0:0.17" Value="1" KeySpline="0.1,0.9,0.2,1.0" />
+                                                    </DoubleAnimationUsingKeyFrames>
+                                                    <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)">
+                                                        <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="14" />
+                                                        <SplineDoubleKeyFrame KeyTime="0:0:0.22" Value="0" KeySpline="0.1,0.9,0.2,1.0" />
+                                                    </DoubleAnimationUsingKeyFrames>
                                                 </Storyboard>
                                             </BeginStoryboard>
                                         </DataTrigger.ExitActions>
@@ -677,7 +671,8 @@
         </Grid>
 
         <!-- Modal / Processing Scrim Layer -->
-        <Grid Background="{DynamicResource SmokeFillColorDefaultBrush}">
+        <Grid Background="{DynamicResource SmokeFillColorDefaultBrush}"
+              fluent:FluentMotion.VisibilityEntrance="Fade">
             <Grid.Style>
                 <Style TargetType="Grid">
                     <Setter Property="Visibility" Value="Visible" />
@@ -690,6 +685,7 @@
             </Grid.Style>
             <ContentControl PreviewMouseDown="ProcessingRing_OnPreviewMouseDown"
                             PreviewMouseMove="WinTitleBar_OnPreviewMouseMove"
+                            fluent:FluentMotion.ContentTransition="Dialog"
                             s:View.Model="{Binding TopLevelViewModel}" />
         </Grid>
     </Grid>

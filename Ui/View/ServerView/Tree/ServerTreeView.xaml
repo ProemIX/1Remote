@@ -10,6 +10,7 @@
                 xmlns:model="clr-namespace:_1RM.Model"
                 xmlns:serverTree="clr-namespace:_1RM.View.ServerView.Tree"
                 xmlns:serverView="clr-namespace:_1RM.View.ServerView"
+                xmlns:fluent="clr-namespace:_1RM.Utils.Fluent"
                 mc:Ignorable="d"
                 d:DataContext="{d:DesignInstance serverTree:ServerTreeViewModel}"
                 d:DesignHeight="450" d:DesignWidth="800"
@@ -19,17 +20,18 @@
     <serverView:ServerViewBase.Resources>
         <ResourceDictionary>
             <Style x:Key="SelectedCheckBoxStyle" TargetType="CheckBox" BasedOn="{StaticResource CheckBoxBaseStyle}">
-                <Setter Property="Visibility" Value="Hidden" />
+                <Setter Property="Opacity" Value="0" />
+                <Setter Property="IsHitTestVisible" Value="False" />
                 <Setter Property="Padding" Value="0" />
                 <Style.Triggers>
                     <DataTrigger Binding="{Binding ElementName=HeaderRow, Path=IsMouseOver}" Value="True">
-                        <Setter Property="Visibility" Value="Visible" />
+                        <Setter Property="fluent:FluentMotion.RevealOnActive" Value="True" />
                     </DataTrigger>
                     <Trigger Property="IsChecked" Value="True">
-                        <Setter Property="Visibility" Value="Visible" />
+                        <Setter Property="fluent:FluentMotion.RevealOnActive" Value="True" />
                     </Trigger>
                     <Trigger Property="IsChecked" Value="{x:Null}">
-                        <Setter Property="Visibility" Value="Visible" />
+                        <Setter Property="fluent:FluentMotion.RevealOnActive" Value="True" />
                     </Trigger>
                 </Style.Triggers>
             </Style>
@@ -51,13 +53,14 @@
                                            FontFamily="{DynamicResource FluentIconFontFamily}"
                                            FontSize="9"
                                            Text="&#xE76C;"
+                                           RenderTransformOrigin="0.5,0.5"
                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                            HorizontalAlignment="Center"
                                            VerticalAlignment="Center" />
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsChecked" Value="True">
-                                    <Setter TargetName="Chevron" Property="Text" Value="&#xE70D;" />
+                                    <Setter TargetName="Chevron" Property="fluent:FluentMotion.ChevronAngle" Value="90" />
                                 </Trigger>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter TargetName="ToggleBg" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
@@ -134,8 +137,10 @@
                                                     VerticalAlignment="Bottom"
                                                     HorizontalAlignment="Center"
                                                     Margin="0,0,0,1"
-                                                    Background="{DynamicResource AccentFillColorDefaultBrush}"
-                                                    Visibility="Collapsed" />
+                                                    Opacity="0"
+                                                    IsHitTestVisible="False"
+                                                    RenderTransformOrigin="0.5,0.5"
+                                                    Background="{DynamicResource AccentFillColorDefaultBrush}" />
                                         </Grid>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
@@ -147,7 +152,7 @@
                                             </Trigger>
                                             <Trigger Property="Tag" Value="Selected">
                                                 <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
-                                                <Setter TargetName="ActiveIndicator" Property="Visibility" Value="Visible" />
+                                                <Setter TargetName="ActiveIndicator" Property="fluent:FluentMotion.ScaleXActive" Value="True" />
                                                 <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
                                                 <Setter Property="FontWeight" Value="SemiBold" />
                                             </Trigger>
@@ -218,8 +223,10 @@
                                                     VerticalAlignment="Bottom"
                                                     HorizontalAlignment="Center"
                                                     Margin="0,0,0,1"
-                                                    Background="{DynamicResource AccentFillColorDefaultBrush}"
-                                                    Visibility="Collapsed" />
+                                                    Opacity="0"
+                                                    IsHitTestVisible="False"
+                                                    RenderTransformOrigin="0.5,0.5"
+                                                    Background="{DynamicResource AccentFillColorDefaultBrush}" />
                                         </Grid>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
@@ -231,7 +238,7 @@
                                             </Trigger>
                                             <Trigger Property="Tag" Value="Selected">
                                                 <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
-                                                <Setter TargetName="ActiveIndicator" Property="Visibility" Value="Visible" />
+                                                <Setter TargetName="ActiveIndicator" Property="fluent:FluentMotion.ScaleXActive" Value="True" />
                                                 <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
                                                 <Setter Property="FontWeight" Value="SemiBold" />
                                             </Trigger>
@@ -384,11 +391,12 @@
                                                     VerticalAlignment="Bottom"
                                                     HorizontalAlignment="Center"
                                                     Margin="0,0,0,1"
+                                                    Opacity="0"
+                                                    RenderTransformOrigin="0.5,0.5"
                                                     IsHitTestVisible="False"
                                                     Background="{DynamicResource AccentFillColorDefaultBrush}">
                                                 <Border.Style>
                                                     <Style TargetType="Border">
-                                                        <Setter Property="Visibility" Value="Collapsed" />
                                                         <Style.Triggers>
                                                             <DataTrigger Value="True">
                                                                 <DataTrigger.Binding>
@@ -397,7 +405,7 @@
                                                                         <Binding Path="Name" Mode="OneWay" />
                                                                     </MultiBinding>
                                                                 </DataTrigger.Binding>
-                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                <Setter Property="fluent:FluentMotion.ScaleXActive" Value="True" />
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
@@ -686,7 +694,9 @@
                                                                   VerticalAlignment="Center" />
                                             </Grid>
 
-                                            <ItemsPresenter x:Name="ItemsHost" Margin="20,0,0,0" />
+                                            <ItemsPresenter x:Name="ItemsHost"
+                                                            Margin="20,0,0,0"
+                                                            fluent:FluentMotion.VisibilityEntrance="SubtleDown" />
                                         </StackPanel>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsExpanded" Value="False">
@@ -1058,6 +1068,7 @@
         <!-- Tags Management Overlay (Row 1, covers tree view when active) -->
         <ContentControl Grid.Row="1"
                         s:View.Model="{Binding TagListViewModel}"
+                        fluent:FluentMotion.ContentTransition="Entrance"
                         Visibility="{Binding TagListViewModel, Converter={StaticResource ConverterEqual2Collapsed}, ConverterParameter={x:Null}}" />
     </Grid>
 </serverView:ServerViewBase>

@@ -87,6 +87,7 @@
         <Setter Property="Padding" Value="4" />
         <Setter Property="Effect" Value="{StaticResource EffectShadow3}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="fluent:FluentMotion.VisibilityEntrance" Value="Flyout" />
     </Style>
 
     <Style x:Key="FluentDialogFooterBorderStyle" TargetType="Border">
@@ -122,22 +123,28 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bg" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                    <Grid Background="Transparent" SnapsToDevicePixels="True">
+                        <Border x:Name="HoverBg"
+                                Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                                Opacity="0"
+                                IsHitTestVisible="False" />
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                            <Setter TargetName="HoverBg" Property="fluent:FluentMotion.FadeActive" Value="True" />
                         </Trigger>
                         <Trigger Property="fluent:FluentWindowHelper.IsCaptionHovered" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                            <Setter TargetName="HoverBg" Property="fluent:FluentMotion.FadeActive" Value="True" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                            <Setter TargetName="HoverBg" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                            <Setter TargetName="HoverBg" Property="fluent:FluentMotion.FadeActive" Value="True" />
                             <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
                         </Trigger>
                         <Trigger Property="fluent:FluentWindowHelper.IsCaptionPressed" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                            <Setter TargetName="HoverBg" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                            <Setter TargetName="HoverBg" Property="fluent:FluentMotion.FadeActive" Value="True" />
                             <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -150,16 +157,21 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bg" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                    <Grid Background="Transparent" SnapsToDevicePixels="True">
+                        <Border x:Name="HoverBg"
+                                Background="{StaticResource FluentCaptionCloseHoverBrush}"
+                                Opacity="0"
+                                IsHitTestVisible="False" />
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="{StaticResource FluentCaptionCloseHoverBrush}" />
+                            <Setter TargetName="HoverBg" Property="fluent:FluentMotion.FadeActive" Value="True" />
                             <Setter Property="Foreground" Value="{StaticResource FluentCaptionCloseForegroundBrush}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="{StaticResource FluentCaptionClosePressedBrush}" />
+                            <Setter TargetName="HoverBg" Property="Background" Value="{StaticResource FluentCaptionClosePressedBrush}" />
+                            <Setter TargetName="HoverBg" Property="fluent:FluentMotion.FadeActive" Value="True" />
                             <Setter Property="Foreground" Value="{StaticResource FluentCaptionCloseForegroundBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -185,20 +197,25 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bg"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="4"
-                            SnapsToDevicePixels="True">
-                        <ContentPresenter Margin="{TemplateBinding Padding}"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    <Border Background="{TemplateBinding Background}" CornerRadius="4" SnapsToDevicePixels="True">
+                        <Grid>
+                            <Border x:Name="HoverBg"
+                                    Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                                    CornerRadius="4"
+                                    Opacity="0"
+                                    IsHitTestVisible="False" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                            <Setter TargetName="HoverBg" Property="fluent:FluentMotion.FadeActive" Value="True" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                            <Setter TargetName="HoverBg" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                            <Setter TargetName="HoverBg" Property="fluent:FluentMotion.FadeActive" Value="True" />
                             <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
@@ -244,18 +261,22 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="RootBorder"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="4"
-                            SnapsToDevicePixels="True">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="4" SnapsToDevicePixels="True">
                         <Grid>
+                            <Border x:Name="HoverBg"
+                                    Background="{DynamicResource NavigationViewItemBackgroundPointerOver}"
+                                    CornerRadius="4"
+                                    Opacity="0"
+                                    IsHitTestVisible="False" />
                             <Border x:Name="SelectionPill"
                                     Width="3" Height="16"
                                     CornerRadius="1.5"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
-                                    Background="{DynamicResource NavigationViewSelectionIndicatorForeground}"
-                                    Visibility="Collapsed" />
+                                    Opacity="0"
+                                    RenderTransformOrigin="0.5,0.5"
+                                    IsHitTestVisible="False"
+                                    Background="{DynamicResource NavigationViewSelectionIndicatorForeground}" />
                             <ContentPresenter Margin="{TemplateBinding Padding}"
                                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -263,12 +284,16 @@
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="fluent:FluentMotion.UseExternalNavIndicator" Value="True">
+                            <Setter TargetName="SelectionPill" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="RootBorder" Property="Background" Value="{DynamicResource NavigationViewItemBackgroundPointerOver}" />
+                            <Setter TargetName="HoverBg" Property="fluent:FluentMotion.FadeActive" Value="True" />
                         </Trigger>
                         <Trigger Property="Tag" Value="Selected">
-                            <Setter TargetName="RootBorder" Property="Background" Value="{DynamicResource NavigationViewItemBackgroundSelected}" />
-                            <Setter TargetName="SelectionPill" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="HoverBg" Property="Background" Value="{DynamicResource NavigationViewItemBackgroundSelected}" />
+                            <Setter TargetName="HoverBg" Property="fluent:FluentMotion.FadeActive" Value="True" />
+                            <Setter TargetName="SelectionPill" Property="fluent:FluentMotion.ScaleYActive" Value="True" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                         <MultiTrigger>
@@ -276,10 +301,12 @@
                                 <Condition Property="Tag" Value="Selected" />
                                 <Condition Property="IsMouseOver" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="RootBorder" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                            <Setter TargetName="HoverBg" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                            <Setter TargetName="HoverBg" Property="fluent:FluentMotion.FadeActive" Value="True" />
                         </MultiTrigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="RootBorder" Property="Background" Value="{DynamicResource NavigationViewItemBackgroundPressed}" />
+                            <Setter TargetName="HoverBg" Property="Background" Value="{DynamicResource NavigationViewItemBackgroundPressed}" />
+                            <Setter TargetName="HoverBg" Property="fluent:FluentMotion.FadeActive" Value="True" />
                             <Setter Property="Foreground" Value="{DynamicResource NavigationViewItemForegroundPressed}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -288,28 +315,38 @@
         </Setter>
     </Style>
 
-    <!-- Win11 ToggleSwitch (40x20 pill with 12->14px hover knob & optional inline content) -->
+    <!-- Win11 ToggleSwitch (40x20 pill with animated knob slide, hover 12->14px, press stretch 12->17px, cross-fading On track) -->
     <ControlTemplate x:Key="FluentToggleSwitchTemplate" TargetType="ToggleButton">
         <Grid Background="Transparent" SnapsToDevicePixels="True">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Border x:Name="SwitchTrack"
-                    Width="40" Height="20"
-                    CornerRadius="10"
-                    Background="{DynamicResource ToggleSwitchFillOff}"
-                    BorderBrush="{DynamicResource ToggleSwitchStrokeOff}"
-                    BorderThickness="1"
-                    VerticalAlignment="Center">
+            <Grid Width="40" Height="20" VerticalAlignment="Center">
+                <Border x:Name="SwitchTrackOff"
+                        CornerRadius="10"
+                        Background="{DynamicResource ToggleSwitchFillOff}"
+                        BorderBrush="{DynamicResource ToggleSwitchStrokeOff}"
+                        BorderThickness="1" />
+                <Border x:Name="SwitchTrackOn"
+                        CornerRadius="10"
+                        Opacity="0"
+                        IsHitTestVisible="False"
+                        Background="{DynamicResource ToggleSwitchFillOn}"
+                        BorderBrush="{DynamicResource ToggleSwitchStrokeOn}"
+                        BorderThickness="1" />
                 <Border x:Name="SwitchKnob"
                         Width="12" Height="12"
-                        CornerRadius="6"
-                        Margin="3,0"
+                        CornerRadius="7"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Center"
-                        Background="{DynamicResource ToggleSwitchKnobFillOff}" />
-            </Border>
+                        IsHitTestVisible="False"
+                        Background="{DynamicResource ToggleSwitchKnobFillOff}">
+                    <Border.RenderTransform>
+                        <TranslateTransform X="4" Y="0" />
+                    </Border.RenderTransform>
+                </Border>
+            </Grid>
             <ContentPresenter x:Name="ContentPresenter"
                               Grid.Column="1"
                               Margin="10,0,0,0"
@@ -323,32 +360,25 @@
                 <Setter TargetName="ContentPresenter" Property="Visibility" Value="Visible" />
             </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="SwitchTrack" Property="Background" Value="{DynamicResource ToggleSwitchFillOffPointerOver}" />
-                <Setter TargetName="SwitchTrack" Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOffPointerOver}" />
+                <Setter TargetName="SwitchTrackOff" Property="Background" Value="{DynamicResource ToggleSwitchFillOffPointerOver}" />
+                <Setter TargetName="SwitchTrackOff" Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOffPointerOver}" />
                 <Setter TargetName="SwitchKnob" Property="Background" Value="{DynamicResource ToggleSwitchKnobFillOffPointerOver}" />
-                <Setter TargetName="SwitchKnob" Property="Width" Value="14" />
-                <Setter TargetName="SwitchKnob" Property="Height" Value="14" />
-                <Setter TargetName="SwitchKnob" Property="CornerRadius" Value="7" />
-                <Setter TargetName="SwitchKnob" Property="Margin" Value="2,0" />
             </Trigger>
             <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="SwitchTrack" Property="Background" Value="{DynamicResource ToggleSwitchFillOn}" />
-                <Setter TargetName="SwitchTrack" Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOn}" />
                 <Setter TargetName="SwitchKnob" Property="Background" Value="{DynamicResource ToggleSwitchKnobFillOn}" />
-                <Setter TargetName="SwitchKnob" Property="HorizontalAlignment" Value="Right" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsChecked" Value="True" />
                     <Condition Property="IsMouseOver" Value="True" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="SwitchTrack" Property="Background" Value="{DynamicResource ToggleSwitchFillOnPointerOver}" />
-                <Setter TargetName="SwitchTrack" Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOnPointerOver}" />
+                <Setter TargetName="SwitchTrackOn" Property="Background" Value="{DynamicResource ToggleSwitchFillOnPointerOver}" />
+                <Setter TargetName="SwitchTrackOn" Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOnPointerOver}" />
                 <Setter TargetName="SwitchKnob" Property="Background" Value="{DynamicResource ToggleSwitchKnobFillOnPointerOver}" />
             </MultiTrigger>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="SwitchTrack" Property="Background" Value="{DynamicResource ToggleSwitchFillOffDisabled}" />
-                <Setter TargetName="SwitchTrack" Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOffDisabled}" />
+                <Setter TargetName="SwitchTrackOff" Property="Background" Value="{DynamicResource ToggleSwitchFillOffDisabled}" />
+                <Setter TargetName="SwitchTrackOff" Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOffDisabled}" />
                 <Setter TargetName="SwitchKnob" Property="Background" Value="{DynamicResource ToggleSwitchKnobFillOffDisabled}" />
                 <Setter Property="Foreground" Value="{DynamicResource ToggleSwitchContentForegroundDisabled}" />
             </Trigger>
@@ -357,8 +387,8 @@
                     <Condition Property="IsEnabled" Value="False" />
                     <Condition Property="IsChecked" Value="True" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="SwitchTrack" Property="Background" Value="{DynamicResource ToggleSwitchFillOnDisabled}" />
-                <Setter TargetName="SwitchTrack" Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOnDisabled}" />
+                <Setter TargetName="SwitchTrackOn" Property="Background" Value="{DynamicResource ToggleSwitchFillOnDisabled}" />
+                <Setter TargetName="SwitchTrackOn" Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOnDisabled}" />
                 <Setter TargetName="SwitchKnob" Property="Background" Value="{DynamicResource ToggleSwitchKnobFillOnDisabled}" />
             </MultiTrigger>
         </ControlTemplate.Triggers>
@@ -370,6 +400,7 @@
         <Setter Property="Foreground" Value="{DynamicResource ToggleSwitchContentForeground}" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+        <Setter Property="fluent:FluentMotion.ToggleSwitch" Value="True" />
         <Setter Property="Template" Value="{StaticResource FluentToggleSwitchTemplate}" />
     </Style>
 
@@ -380,6 +411,7 @@
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="MinWidth" Value="0" />
         <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+        <Setter Property="fluent:FluentMotion.ToggleSwitch" Value="True" />
         <Setter Property="Template" Value="{StaticResource FluentToggleSwitchTemplate}" />
     </Style>
 
@@ -416,7 +448,8 @@
                                 BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
                                 BorderThickness="0,0,0,2"
                                 CornerRadius="4"
-                                Visibility="Collapsed"
+                                Opacity="0"
+                                RenderTransformOrigin="0.5,0.5"
                                 IsHitTestVisible="False" />
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -477,7 +510,7 @@
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="BorderElement" Property="Background" Value="{DynamicResource TextControlBackgroundFocused}" />
                             <Setter TargetName="BorderElement" Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
-                            <Setter TargetName="FocusBottomBorder" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="FocusBottomBorder" Property="fluent:FluentMotion.ScaleXActive" Value="True" />
                         </Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>

@@ -110,6 +110,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="ResizeMode" Value="NoResize">
+                <Setter Property="fluent:FluentMotion.WindowEntrance" Value="Dialog" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style TargetType="styles:WindowChromeBase" BasedOn="{StaticResource WindowChromeBaseBaseStyle}" />
@@ -268,7 +273,8 @@
                                 BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
                                 BorderThickness="0,0,0,2"
                                 CornerRadius="{Binding Path=(attachProperty:VisionElement.BorderCornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
-                                Visibility="Collapsed"
+                                Opacity="0"
+                                RenderTransformOrigin="0.5,0.5"
                                 IsHitTestVisible="False"
                                 SnapsToDevicePixels="True" />
                         <TextBlock x:Name="PART_Placeholder"
@@ -326,7 +332,7 @@
                             </MultiTrigger.Conditions>
                             <Setter TargetName="BorderElement" Property="Background" Value="{DynamicResource TextControlBackgroundFocused}" />
                             <Setter TargetName="BorderElement" Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
-                            <Setter TargetName="FocusBottomBorder" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="FocusBottomBorder" Property="fluent:FluentMotion.ScaleXActive" Value="True" />
                         </MultiTrigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="BorderElement" Property="Background" Value="{DynamicResource TextControlBackgroundDisabled}" />
@@ -376,7 +382,8 @@
                                 BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
                                 BorderThickness="0,0,0,2"
                                 CornerRadius="{Binding Path=(attachProperty:VisionElement.BorderCornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
-                                Visibility="Collapsed"
+                                Opacity="0"
+                                RenderTransformOrigin="0.5,0.5"
                                 IsHitTestVisible="False" />
                         <TextBlock x:Name="PART_PlaceHolder"
                                    Text="{Binding Path=(attachProperty:PasswordBoxAttachProperty.PlaceHolder), RelativeSource={RelativeSource TemplatedParent}, UpdateSourceTrigger=PropertyChanged}"
@@ -423,7 +430,7 @@
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="BorderElement" Property="Background" Value="{DynamicResource TextControlBackgroundFocused}" />
                             <Setter TargetName="BorderElement" Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
-                            <Setter TargetName="FocusBottomBorder" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="FocusBottomBorder" Property="fluent:FluentMotion.ScaleXActive" Value="True" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="BorderElement" Property="Background" Value="{DynamicResource TextControlBackgroundDisabled}" />
@@ -451,7 +458,8 @@
                                 BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
                                 BorderThickness="0,0,0,2"
                                 CornerRadius="{Binding Path=(attachProperty:VisionElement.BorderCornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
-                                Visibility="Collapsed"
+                                Opacity="0"
+                                RenderTransformOrigin="0.5,0.5"
                                 IsHitTestVisible="False" />
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -551,7 +559,7 @@
                             <Setter TargetName="PART_DecryptButton" Property="Visibility" Value="Visible" />
                             <Setter TargetName="BorderElement" Property="Background" Value="{DynamicResource TextControlBackgroundFocused}" />
                             <Setter TargetName="BorderElement" Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
-                            <Setter TargetName="FocusBottomBorder" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="FocusBottomBorder" Property="fluent:FluentMotion.ScaleXActive" Value="True" />
                         </Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
@@ -712,6 +720,7 @@
                                                        FontFamily="{DynamicResource FluentIconFontFamily}"
                                                        FontSize="10"
                                                        Text="&#xE76C;"
+                                                       RenderTransformOrigin="0.5,0.5"
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                                        VerticalAlignment="Center"
                                                        Margin="2,0,8,0" />
@@ -724,7 +733,7 @@
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsChecked" Value="True">
-                                            <Setter TargetName="Chevron" Property="Text" Value="&#xE70D;" />
+                                            <Setter TargetName="Chevron" Property="fluent:FluentMotion.ChevronAngle" Value="90" />
                                         </Trigger>
                                         <Trigger Property="IsMouseOver" Value="True">
                                             <Setter TargetName="HeaderBorder" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
@@ -735,6 +744,7 @@
                         </ToggleButton>
                         <ContentPresenter x:Name="ExpandSite"
                                           Visibility="Collapsed"
+                                          fluent:FluentMotion.VisibilityEntrance="SubtleDown"
                                           Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />

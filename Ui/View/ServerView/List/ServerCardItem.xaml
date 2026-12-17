@@ -9,6 +9,7 @@
              xmlns:view="clr-namespace:_1RM.View"
              xmlns:model="clr-namespace:_1RM.Model"
              xmlns:dao="clr-namespace:_1RM.Service.DataSource.DAO"
+             xmlns:fluent="clr-namespace:_1RM.Utils.Fluent"
              d:DataContext="{d:DesignInstance view:ProtocolBaseViewModel}"
              d:DesignHeight="168" d:DesignWidth="184">
     <UserControl.Resources>
@@ -35,28 +36,30 @@
         </Style>
 
         <Style x:Key="CardCheckBoxStyle" TargetType="CheckBox" BasedOn="{StaticResource CheckBoxBaseStyle}">
-            <Setter Property="Visibility" Value="Hidden" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding ElementName=CardRealBorder, Path=IsMouseOver}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="fluent:FluentMotion.RevealOnActive" Value="True" />
                 </DataTrigger>
                 <DataTrigger Binding="{Binding ElementName=PopupCardSettingMenu, Path=IsOpen}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="fluent:FluentMotion.RevealOnActive" Value="True" />
                 </DataTrigger>
                 <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="fluent:FluentMotion.RevealOnActive" Value="True" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
 
         <Style x:Key="CardMoreButtonStyle" TargetType="Button" BasedOn="{StaticResource FluentCompactIconButtonStyle}">
-            <Setter Property="Visibility" Value="Hidden" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding ElementName=CardRealBorder, Path=IsMouseOver}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="fluent:FluentMotion.RevealOnActive" Value="True" />
                 </DataTrigger>
                 <DataTrigger Binding="{Binding ElementName=PopupCardSettingMenu, Path=IsOpen}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="fluent:FluentMotion.RevealOnActive" Value="True" />
                     <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
                 </DataTrigger>
             </Style.Triggers>
@@ -98,6 +101,7 @@
 
     <Border x:Name="CardRealBorder"
             Width="176" Height="160"
+            fluent:FluentMotion.InteractiveCard="True"
             Style="{StaticResource CardBorderStyle}">
         <Grid x:Name="CardContent">
             <Grid.RowDefinitions>
@@ -116,7 +120,12 @@
 
             <!-- Top Action Overlay: Selection Checkbox, Disconnected Badge, NoteIcon, More Menu -->
             <Grid Grid.Row="0" VerticalAlignment="Top" Margin="8,8,6,0" Panel.ZIndex="2">
-                <CheckBox HorizontalAlignment="Left"
+                <CheckBox Width="22"
+                          Height="22"
+                          MinWidth="22"
+                          MinHeight="22"
+                          Padding="0"
+                          HorizontalAlignment="Left"
                           VerticalAlignment="Top"
                           Margin="2,2,0,0"
                           Click="ItemsCheckBox_OnClick"

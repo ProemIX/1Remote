@@ -7,6 +7,7 @@
              xmlns:model="clr-namespace:_1RM.Model"
              xmlns:dao="clr-namespace:_1RM.Service.DataSource.DAO"
              xmlns:serverList="clr-namespace:_1RM.View.ServerView"
+             xmlns:fluent="clr-namespace:_1RM.Utils.Fluent"
              d:DataContext="{d:DesignInstance view:ProtocolBaseViewModel}"
              mc:Ignorable="d"
              d:DesignHeight="42" d:DesignWidth="800">
@@ -111,26 +112,28 @@
         </DataTemplate>
 
         <Style x:Key="SelectedCheckBoxStyle" TargetType="CheckBox" BasedOn="{StaticResource CheckBoxBaseStyle}">
-            <Setter Property="Visibility" Value="Hidden" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
             <Setter Property="Padding" Value="0" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding ElementName=Grid, Path=IsMouseOver}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="fluent:FluentMotion.RevealOnActive" Value="True" />
                 </DataTrigger>
                 <Trigger Property="IsChecked" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="fluent:FluentMotion.RevealOnActive" Value="True" />
                 </Trigger>
             </Style.Triggers>
         </Style>
 
         <Style x:Key="LineItemSettingMenuStyle" TargetType="Button" BasedOn="{StaticResource FluentCompactIconButtonStyle}">
-            <Setter Property="Visibility" Value="Hidden" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding ElementName=Grid, Path=IsMouseOver}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="fluent:FluentMotion.RevealOnActive" Value="True" />
                 </DataTrigger>
                 <DataTrigger Binding="{Binding ElementName=PopupCardSettingMenu, Path=IsOpen}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="fluent:FluentMotion.RevealOnActive" Value="True" />
                     <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
                 </DataTrigger>
             </Style.Triggers>
@@ -230,7 +233,7 @@
                                         <DataTrigger Binding="{Binding DataSource.Status}" Value="{x:Static dao:EnumDatabaseStatus.OK}">
                                             <Setter Property="Visibility" Value="Collapsed" />
                                         </DataTrigger>
-                                        <DataTrigger Binding="{Binding ElementName=CbSelected, Path=Visibility}" Value="Visible">
+                                        <DataTrigger Binding="{Binding ElementName=CbSelected, Path=(fluent:FluentMotion.RevealOnActive)}" Value="True">
                                             <Setter Property="Visibility" Value="Collapsed" />
                                         </DataTrigger>
                                     </Style.Triggers>

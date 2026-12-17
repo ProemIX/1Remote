@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:settings="clr-namespace:_1RM.View.Settings"
+             xmlns:fluent="clr-namespace:_1RM.Utils.Fluent"
              xmlns:s="https://github.com/canton7/Stylet"
              xmlns:view="clr-namespace:_1RM.View"
              mc:Ignorable="d"
@@ -45,7 +46,9 @@
             <ScrollViewer Grid.Row="1"
                           VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Margin="0,2,0,12">
+                <Grid>
+                    <StackPanel Margin="0,2,0,12"
+                                fluent:FluentMotion.NavIndicatorTarget="{Binding ElementName=NavSelectionPill}">
                     <Button Command="{Binding CmdShowPage}"
                             CommandParameter="{x:Static view:EnumMainWindowPage.SettingsGeneral}">
                         <Button.Style>
@@ -183,7 +186,20 @@
                                        TextTrimming="CharacterEllipsis" />
                         </StackPanel>
                     </Button>
-                </StackPanel>
+                    </StackPanel>
+
+                    <!-- Win11 NavigationView connected sliding selection pill -->
+                    <Border x:Name="NavSelectionPill"
+                            Width="3" Height="16"
+                            CornerRadius="1.5"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Margin="8,0,0,0"
+                            Opacity="0"
+                            IsHitTestVisible="False"
+                            RenderTransformOrigin="0.5,0.5"
+                            Background="{DynamicResource NavigationViewSelectionIndicatorForeground}" />
+                </Grid>
             </ScrollViewer>
         </Grid>
 
@@ -191,7 +207,8 @@
         <Border Grid.Column="1"
                 Style="{StaticResource FluentLayerSurfaceStyle}"
                 ClipToBounds="True">
-            <ContentControl s:View.Model="{Binding SelectedViewModel}" />
+            <ContentControl s:View.Model="{Binding SelectedViewModel}"
+                            fluent:FluentMotion.ContentTransition="Entrance" />
         </Border>
     </Grid>
 </UserControl>

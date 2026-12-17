@@ -6,6 +6,7 @@
                          xmlns:styles="clr-namespace:Shawn.Utils.WpfResources.Theme.Styles;assembly=Shawn.Utils.WpfResources"
                          xmlns:s="https://github.com/canton7/Stylet"
                          xmlns:view="clr-namespace:_1RM.View"
+                         xmlns:fluent="clr-namespace:_1RM.Utils.Fluent"
                          xmlns:noteDisplay="clr-namespace:_1RM.Controls.NoteDisplay"
                          WindowStartupLocation="CenterScreen"
                          ResizeMode="NoResize"
@@ -31,7 +32,9 @@
             <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
 
-        <Border Name="BorderMainContent" Padding="32,36,8,36">
+        <Border Name="BorderMainContent"
+                Padding="32,36,8,36"
+                fluent:FluentMotion.VisibilityEntrance="Launcher">
             <StackPanel MinHeight="{x:Static view:LauncherWindowViewModel.LAUNCHER_GRID_KEYWORD_HEIGHT}">
                 <Border CornerRadius="{x:Static view:LauncherWindowViewModel.LauncherOutlineCornerRadiusObj}"
                         Background="{DynamicResource FlyoutBackground}"
@@ -45,11 +48,13 @@
                         <ContentControl Name="ServerSelectionsView"
                                         IsTabStop="False"
                                         Visibility="{Binding ServerSelectionsViewVisibility}"
+                                        fluent:FluentMotion.VisibilityEntrance="Fade"
                                         s:View.Model="{Binding ServerSelectionsViewModel}"
                                         PreviewMouseMove="WinTitleBar_OnPreviewMouseMove" />
 
                         <ContentControl s:View.Model="{Binding QuickConnectionViewModel}"
                                         IsTabStop="False"
+                                        fluent:FluentMotion.VisibilityEntrance="Fade"
                                         PreviewMouseMove="WinTitleBar_OnPreviewMouseMove"
                                         Visibility="{Binding ElementName=ServerSelectionsView, Path=Visibility, Converter={StaticResource ConverterEqual2Collapsed}, ConverterParameter={x:Static Visibility.Visible}}" />
                     </Grid>
@@ -59,6 +64,7 @@
 
         <!-- Note panel -->
         <Border Name="NoteField" Grid.Column="1" Padding="8,36,32,36"
+                fluent:FluentMotion.VisibilityEntrance="Launcher"
                 Visibility="{Binding ServerSelectionsViewModel.GridNoteVisibility}">
             <Border.Style>
                 <Style TargetType="Border">

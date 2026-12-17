@@ -46,11 +46,12 @@ namespace _1RM.View.Guidance
             Step = 1;
             Grid2.Visibility = Visibility.Visible;
 
+            var dur = _1RM.Utils.Fluent.FluentMotion.IsAnimationEnabled ? 0.3 : 0.01;
             var sb = new Storyboard();
-            sb.AddSlideToLeft(0.5, ActualWidth);
+            sb.AddSlideToLeft(dur, ActualWidth);
             sb.Begin(Grid1);
             var sb2 = new Storyboard();
-            sb2.AddSlideFromRight(0.5, ActualWidth);
+            sb2.AddSlideFromRight(dur, ActualWidth);
             sb2.Begin(Grid2);
         }
 
@@ -59,11 +60,12 @@ namespace _1RM.View.Guidance
             if (Step != 1) return;
             Step = 0;
             Grid2.Visibility = Visibility.Visible;
+            var dur = _1RM.Utils.Fluent.FluentMotion.IsAnimationEnabled ? 0.3 : 0.01;
             var sb = new Storyboard();
-            sb.AddSlideFromLeft(0.5, ActualWidth);
+            sb.AddSlideFromLeft(dur, ActualWidth);
             sb.Begin(Grid1);
             var sb2 = new Storyboard();
-            sb2.AddSlideToRight(0.5, ActualWidth);
+            sb2.AddSlideToRight(dur, ActualWidth);
             sb2.Begin(Grid2);
         }
 
