@@ -172,7 +172,307 @@
                                   Width="32" Height="32"
                                   Focusable="False"
                                   WindowChrome.IsHitTestVisibleInChrome="True"
+                                  Click="CbPopForMenu_OnClick"
                                   ToolTip="{DynamicResource Options}">
+                            <CheckBox.ContextMenu>
+                                <ContextMenu Name="PopupMenu"
+                                             MinWidth="196"
+                                             HasDropShadow="True"
+                                             Placement="Bottom"
+                                             VerticalOffset="4"
+                                             DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
+                                             Opened="PopupMenu_OnOpened"
+                                             Closed="PopupMenu_OnClosed">
+                                    <MenuItem Header="{DynamicResource Options}" Command="{Binding CmdGoSysOptionsPage}">
+                                        <MenuItem.Icon>
+                                            <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
+                                                       FontSize="13"
+                                                       Text="&#xE713;"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+
+                                    <MenuItem x:Name="MenuViewMode" Header="{DynamicResource ListViewMode}">
+                                        <MenuItem.Icon>
+                                            <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
+                                                       FontSize="13"
+                                                       Text="&#xF0E2;"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </MenuItem.Icon>
+                                        <MenuItem Header="{DynamicResource ListViewMode_Card}" Command="{Binding CmdToggleCardView}">
+                                            <MenuItem.Icon>
+                                                <TextBlock>
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding CurrentView}" Value="Card">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                        <MenuItem Header="{DynamicResource ListViewMode_List}" Command="{Binding CmdToggleListView}">
+                                            <MenuItem.Icon>
+                                                <TextBlock>
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding CurrentView}" Value="List">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                        <MenuItem Header="{DynamicResource ListViewMode_Tree}" Command="{Binding CmdToggleTreeView}">
+                                            <MenuItem.Icon>
+                                                <TextBlock>
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding CurrentView}" Value="Tree">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                    </MenuItem>
+
+                                    <MenuItem x:Name="MenuSorting" Header="{DynamicResource Sorting}">
+                                        <MenuItem.Icon>
+                                            <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
+                                                       FontSize="13"
+                                                       Text="&#xE8CB;"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </MenuItem.Icon>
+
+                                        <MenuItem Header="Id" Command="{Binding CmdReOrder}" CommandParameter="{x:Static locality:EnumServerOrderBy.IdAsc}">
+                                            <MenuItem.Icon>
+                                                <TextBlock>
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.IdAsc}">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+
+                                        <MenuItem Command="{Binding CmdReOrder}" CommandParameter="{x:Static locality:EnumServerOrderBy.ProtocolAsc}">
+                                            <MenuItem.Icon>
+                                                <TextBlock>
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.ProtocolAsc}">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.ProtocolDesc}">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </MenuItem.Icon>
+                                            <MenuItem.Header>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="{DynamicResource Protocol}" VerticalAlignment="Center" />
+                                                    <TextBlock Text="&#xE74A;">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource MenuSortArrowStyle}">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.ProtocolAsc}">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    <TextBlock Text="&#xE74B;">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource MenuSortArrowStyle}">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.ProtocolDesc}">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </MenuItem.Header>
+                                        </MenuItem>
+
+                                        <MenuItem Command="{Binding CmdReOrder}" CommandParameter="{x:Static locality:EnumServerOrderBy.NameAsc}">
+                                            <MenuItem.Icon>
+                                                <TextBlock>
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.NameAsc}">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.NameDesc}">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </MenuItem.Icon>
+                                            <MenuItem.Header>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="{DynamicResource Name}" VerticalAlignment="Center" />
+                                                    <TextBlock Text="&#xE74A;">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource MenuSortArrowStyle}">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.NameAsc}">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    <TextBlock Text="&#xE74B;">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource MenuSortArrowStyle}">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.NameDesc}">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </MenuItem.Header>
+                                        </MenuItem>
+
+                                        <MenuItem Command="{Binding CmdReOrder}" CommandParameter="{x:Static locality:EnumServerOrderBy.AddressAsc}">
+                                            <MenuItem.Icon>
+                                                <TextBlock>
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.AddressAsc}">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.AddressDesc}">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </MenuItem.Icon>
+                                            <MenuItem.Header>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="{DynamicResource Hostname}" VerticalAlignment="Center" />
+                                                    <TextBlock Text="&#xE74A;">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource MenuSortArrowStyle}">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.AddressAsc}">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    <TextBlock Text="&#xE74B;">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource MenuSortArrowStyle}">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.AddressDesc}">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </MenuItem.Header>
+                                        </MenuItem>
+
+                                        <MenuItem Header="{DynamicResource 'Sort by drag'}" Command="{Binding CmdReOrder}" CommandParameter="{x:Static locality:EnumServerOrderBy.Custom}">
+                                            <MenuItem.Icon>
+                                                <TextBlock>
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.Custom}">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                    </MenuItem>
+
+                                    <MenuItem Command="{Binding CmdGoAboutPage}">
+                                        <MenuItem.Icon>
+                                            <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
+                                                       FontSize="13"
+                                                       Text="&#xE946;"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </MenuItem.Icon>
+                                        <MenuItem.Header>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{DynamicResource About}" VerticalAlignment="Center" />
+                                                <Ellipse Width="6" Height="6"
+                                                         Fill="{DynamicResource SystemFillColorCriticalBrush}"
+                                                         Margin="8,0,0,0"
+                                                         VerticalAlignment="Center">
+                                                    <Ellipse.Style>
+                                                        <Style TargetType="Ellipse">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding AboutViewModel.NewVersion}" Value="">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding AboutViewModel.NewVersion}" Value="{x:Null}">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Ellipse.Style>
+                                                </Ellipse>
+                                            </StackPanel>
+                                        </MenuItem.Header>
+                                    </MenuItem>
+
+                                    <Separator />
+
+                                    <MenuItem Header="{DynamicResource Exit}" Command="{Binding CmdExit}">
+                                        <MenuItem.Icon>
+                                            <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
+                                                       FontSize="13"
+                                                       Text="&#xE7E8;"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                </ContextMenu>
+                            </CheckBox.ContextMenu>
                             <CheckBox.Template>
                                 <ControlTemplate TargetType="CheckBox">
                                     <Border x:Name="BG"
@@ -222,309 +522,6 @@
                             </Ellipse.Style>
                         </Ellipse>
                     </Grid>
-
-                    <Popup Name="PopupMenu"
-                           AllowsTransparency="True"
-                           IsOpen="{Binding ElementName=CbPopForMenu, Path=IsChecked}"
-                           StaysOpen="False"
-                           PlacementTarget="{Binding ElementName=CbPopForMenu}"
-                           Placement="Bottom"
-                           VerticalOffset="4">
-                        <Border Margin="8,4,8,12"
-                                MinWidth="196"
-                                Style="{StaticResource FluentFlyoutBorderStyle}">
-                            <StackPanel Orientation="Vertical">
-                                <MenuItem Header="{DynamicResource Options}" Command="{Binding CmdGoSysOptionsPage}">
-                                    <MenuItem.Icon>
-                                        <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
-                                                   FontSize="13"
-                                                   Text="&#xE713;"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center" />
-                                    </MenuItem.Icon>
-                                </MenuItem>
-
-                                <MenuItem Header="{DynamicResource ListViewMode}">
-                                    <MenuItem.Icon>
-                                        <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
-                                                   FontSize="13"
-                                                   Text="&#xF0E2;"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center" />
-                                    </MenuItem.Icon>
-                                    <MenuItem Header="{DynamicResource ListViewMode_Card}" Command="{Binding CmdToggleCardView}">
-                                        <MenuItem.Icon>
-                                            <TextBlock>
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding CurrentView}" Value="Card">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </MenuItem.Icon>
-                                    </MenuItem>
-                                    <MenuItem Header="{DynamicResource ListViewMode_List}" Command="{Binding CmdToggleListView}">
-                                        <MenuItem.Icon>
-                                            <TextBlock>
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding CurrentView}" Value="List">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </MenuItem.Icon>
-                                    </MenuItem>
-                                    <MenuItem Header="{DynamicResource ListViewMode_Tree}" Command="{Binding CmdToggleTreeView}">
-                                        <MenuItem.Icon>
-                                            <TextBlock>
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding CurrentView}" Value="Tree">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </MenuItem.Icon>
-                                    </MenuItem>
-                                </MenuItem>
-
-                                <MenuItem Header="{DynamicResource Sorting}">
-                                    <MenuItem.Icon>
-                                        <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
-                                                   FontSize="13"
-                                                   Text="&#xE8CB;"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center" />
-                                    </MenuItem.Icon>
-
-                                    <MenuItem Header="Id" Command="{Binding CmdReOrder}" CommandParameter="{x:Static locality:EnumServerOrderBy.IdAsc}">
-                                        <MenuItem.Icon>
-                                            <TextBlock>
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.IdAsc}">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </MenuItem.Icon>
-                                    </MenuItem>
-
-                                    <MenuItem Command="{Binding CmdReOrder}" CommandParameter="{x:Static locality:EnumServerOrderBy.ProtocolAsc}">
-                                        <MenuItem.Icon>
-                                            <TextBlock>
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.ProtocolAsc}">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.ProtocolDesc}">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </MenuItem.Icon>
-                                        <MenuItem.Header>
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock Text="{DynamicResource Protocol}" VerticalAlignment="Center" />
-                                                <TextBlock Text="&#xE74A;">
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuSortArrowStyle}">
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.ProtocolAsc}">
-                                                                    <Setter Property="Visibility" Value="Visible" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
-                                                <TextBlock Text="&#xE74B;">
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuSortArrowStyle}">
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.ProtocolDesc}">
-                                                                    <Setter Property="Visibility" Value="Visible" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </MenuItem.Header>
-                                    </MenuItem>
-
-                                    <MenuItem Command="{Binding CmdReOrder}" CommandParameter="{x:Static locality:EnumServerOrderBy.NameAsc}">
-                                        <MenuItem.Icon>
-                                            <TextBlock>
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.NameAsc}">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.NameDesc}">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </MenuItem.Icon>
-                                        <MenuItem.Header>
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock Text="{DynamicResource Name}" VerticalAlignment="Center" />
-                                                <TextBlock Text="&#xE74A;">
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuSortArrowStyle}">
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.NameAsc}">
-                                                                    <Setter Property="Visibility" Value="Visible" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
-                                                <TextBlock Text="&#xE74B;">
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuSortArrowStyle}">
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.NameDesc}">
-                                                                    <Setter Property="Visibility" Value="Visible" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </MenuItem.Header>
-                                    </MenuItem>
-
-                                    <MenuItem Command="{Binding CmdReOrder}" CommandParameter="{x:Static locality:EnumServerOrderBy.AddressAsc}">
-                                        <MenuItem.Icon>
-                                            <TextBlock>
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.AddressAsc}">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.AddressDesc}">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </MenuItem.Icon>
-                                        <MenuItem.Header>
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock Text="{DynamicResource Hostname}" VerticalAlignment="Center" />
-                                                <TextBlock Text="&#xE74A;">
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuSortArrowStyle}">
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.AddressAsc}">
-                                                                    <Setter Property="Visibility" Value="Visible" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
-                                                <TextBlock Text="&#xE74B;">
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource MenuSortArrowStyle}">
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.AddressDesc}">
-                                                                    <Setter Property="Visibility" Value="Visible" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </MenuItem.Header>
-                                    </MenuItem>
-
-                                    <MenuItem Header="{DynamicResource 'Sort by drag'}" Command="{Binding CmdReOrder}" CommandParameter="{x:Static locality:EnumServerOrderBy.Custom}">
-                                        <MenuItem.Icon>
-                                            <TextBlock>
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MenuCheckGlyphStyle}">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding ServerOrderBy}" Value="{x:Static locality:EnumServerOrderBy.Custom}">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </MenuItem.Icon>
-                                    </MenuItem>
-                                </MenuItem>
-
-                                <MenuItem Command="{Binding CmdGoAboutPage}">
-                                    <MenuItem.Icon>
-                                        <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
-                                                   FontSize="13"
-                                                   Text="&#xE946;"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center" />
-                                    </MenuItem.Icon>
-                                    <MenuItem.Header>
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{DynamicResource About}" VerticalAlignment="Center" />
-                                            <Ellipse Width="6" Height="6"
-                                                     Fill="{DynamicResource SystemFillColorCriticalBrush}"
-                                                     Margin="8,0,0,0"
-                                                     VerticalAlignment="Center">
-                                                <Ellipse.Style>
-                                                    <Style TargetType="Ellipse">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding AboutViewModel.NewVersion}" Value="">
-                                                                <Setter Property="Visibility" Value="Collapsed" />
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding AboutViewModel.NewVersion}" Value="{x:Null}">
-                                                                <Setter Property="Visibility" Value="Collapsed" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Ellipse.Style>
-                                            </Ellipse>
-                                        </StackPanel>
-                                    </MenuItem.Header>
-                                </MenuItem>
-
-                                <Separator Style="{StaticResource SeparatorBaseStyle}" />
-
-                                <MenuItem Header="{DynamicResource Exit}" Command="{Binding CmdExit}">
-                                    <MenuItem.Icon>
-                                        <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
-                                                   FontSize="13"
-                                                   Text="&#xE7E8;"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center" />
-                                    </MenuItem.Icon>
-                                </MenuItem>
-                            </StackPanel>
-                        </Border>
-                    </Popup>
 
                     <!-- Win11 Caption Buttons (46x32) -->
                     <Button Name="BtnMinimize"

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using _1RM.Service;
 using _1RM.Service.Locality;
@@ -18,6 +20,7 @@ namespace _1RM.View
     {
         public MainWindowViewModel Vm { get; }
         private readonly ConfigurationService _configurationService;
+        private long _popupMenuClosedTick;
 
 
         public MainWindowView(MainWindowViewModel vm, LocalityService localityService, ConfigurationService configurationService)
@@ -107,6 +110,41 @@ namespace _1RM.View
 
             BtnMaximize.Click += (sender, args) => this.WindowState = (this.WindowState == WindowState.Normal) ? WindowState.Maximized : WindowState.Normal;
             BtnMinimize.Click += (sender, args) => { this.WindowState = WindowState.Minimized; };
+        }
+
+        private void CbPopForMenu_OnClick(object sender, RoutedEventArgs e)
+        {
+            if (PopupMenu.IsOpen)
+            {
+                PopupMenu.IsOpen = false;
+                CbPopForMenu.IsChecked = false;
+                return;
+            }
+            // Clicking the '...' toggle while ContextMenu is open first dismisses the menu on MouseDown,
+            // then raises Click; avoid immediately reopening it within a brief window.
+            if (_popupMenuClosedTick != 0 && Stopwatch.GetElapsedTime(_popupMenuClosedTick).TotalMilliseconds < 200)
+            {
+                CbPopForMenu.IsChecked = false;
+                return;
+            }
+            PopupMenu.PlacementTarget = CbPopForMenu;
+            PopupMenu.Placement = PlacementMode.Bottom;
+            PopupMenu.VerticalOffset = 4;
+            PopupMenu.DataContext = Vm;
+            PopupMenu.IsOpen = true;
+            CbPopForMenu.IsChecked = true;
+        }
+
+        private void PopupMenu_OnOpened(object sender, RoutedEventArgs e)
+        {
+            PopupMenu.DataContext = Vm;
+            CbPopForMenu.IsChecked = true;
+        }
+
+        private void PopupMenu_OnClosed(object sender, RoutedEventArgs e)
+        {
+            _popupMenuClosedTick = Stopwatch.GetTimestamp();
+            CbPopForMenu.IsChecked = false;
         }
 
         public void ResetLocation()
