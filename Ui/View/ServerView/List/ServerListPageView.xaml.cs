@@ -409,19 +409,20 @@ namespace _1RM.View.ServerView
             ServerPageView_TagListHelper.HeaderTag_OnClick(DataContext, sender, e);
         }
 
-        private void ServerName_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void ColumnSplitter_OnDragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
         {
-            if (sender is Grid g && DataContext is ServerListPageViewModel vm)
+            if (DataContext is not ServerListPageViewModel vm) return;
+            // Persist only on completed splitter drags so UseLayoutRounding sub-pixel deltas
+            // (e.g. +0.67 DIP at 150% DPI) cannot ratchet NoteWidth/NameWidth outward.
+            double nameW = Math.Round(ColName.Width.IsAbsolute ? ColName.Width.Value : ColName.ActualWidth);
+            double noteW = Math.Round(ColNote.Width.IsAbsolute ? ColNote.Width.Value : ColNote.ActualWidth);
+            if (double.IsFinite(nameW) && nameW >= ColName.MinWidth)
             {
-                vm.NameWidth = e.NewSize.Width;
+                vm.NameWidth = nameW;
             }
-        }
-
-        private void ServerNote_SizeChanged(object sender, SizeChangedEventArgs e)
-        {
-            if (sender is Grid g && DataContext is ServerListPageViewModel vm)
+            if (double.IsFinite(noteW) && noteW >= ColNote.MinWidth)
             {
-                vm.NoteWidth = e.NewSize.Width;
+                vm.NoteWidth = noteW;
             }
         }
     }
@@ -430,12 +431,13 @@ namespace _1RM.View.ServerView
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            double windowWidth = IoC.Get<MainWindowView>().Width;
+            var mw = IoC.Get<MainWindowView>();
+            double windowWidth = mw.ActualWidth > 0 ? mw.ActualWidth : mw.Width;
             double free = windowWidth;
             free -= 200.0; // subtract the size of fixed columns
             free -= (double)value; // subtract the width of the note column
             free -= 20.0; // leave minimum width for the address column
-            return free;
+            return Math.Max(50.0, free);
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
@@ -448,12 +450,13 @@ namespace _1RM.View.ServerView
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            double windowWidth = IoC.Get<MainWindowView>().Width;
+            var mw = IoC.Get<MainWindowView>();
+            double windowWidth = mw.ActualWidth > 0 ? mw.ActualWidth : mw.Width;
             double free = windowWidth;
             free -= 200.0; // subtract the size of fixed columns
             free -= (double)value; // subtract the width of the name column
             free -= 20.0; // leave minimum width for the address column
-            return free;
+            return Math.Max(50.0, free);
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

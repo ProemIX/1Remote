@@ -4,231 +4,272 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Media;
-using Shawn.Utils.Wpf;
+using _1RM.Utils.Fluent;
+using Microsoft.Win32;
 
 namespace _1RM.Service
 {
     public class ThemeService
     {
+        public const string THEME_SYSTEM = "System";
+        public const string THEME_LIGHT = "Light";
+        public const string THEME_DARK = "Dark";
+        public const string DEFAULT_FONT_FAMILY_COMPOSITE = "Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI";
+        public const int DEFAULT_FONT_SIZE = 13;
+
         private readonly ResourceDictionary _appResourceDictionary;
-        public ThemeConfig CurrentTheme;
-        public Dictionary<string, ThemeConfig> Themes { get; } = new Dictionary<string, ThemeConfig>();
+        private static bool _systemEventsHooked;
+        private static WeakReference<ThemeService>? _activeInstance;
+
+        public ThemeConfig CurrentTheme { get; set; }
+        public Dictionary<string, ThemeConfig> Themes { get; } = new(StringComparer.OrdinalIgnoreCase);
+
         public ThemeService(ResourceDictionary appResourceDictionary, ThemeConfig defaultTheme)
         {
             _appResourceDictionary = appResourceDictionary;
-            Themes.Add("Light", new ThemeConfig()
-            {
-                ThemeName = "Light",
-                PrimaryMidColor = "#FFF2F3F5",
-                PrimaryLightColor = "#FFFFFFFF",
-                PrimaryDarkColor = "#FFE4E7EB",
-                PrimaryTextColor = "#FF232323",
-                AccentMidColor = "#FFE83D61",
-                AccentLightColor = "#FFED6884",
-                AccentDarkColor = "#FFB5304C",
-                AccentTextColor = "#FFFFFFFF",
-                BackgroundColor = "#FFFFFFFF",
-                BackgroundTextColor = "#000000",
-            });
-            Themes.Add("Dark", new ThemeConfig()
-            {
-                ThemeName = "Dark",
-                PrimaryMidColor = "#323233",
-                PrimaryLightColor = "#474748",
-                PrimaryDarkColor = "#2d2d2d",
-                PrimaryTextColor = "#cccccc",
-                AccentMidColor = "#FF007ACC",
-                AccentLightColor = "#FF32A7F4",
-                AccentDarkColor = "#FF0061A3",
-                AccentTextColor = "#FFFFFFFF",
-                BackgroundColor = "#1e1e1e",
-                BackgroundTextColor = "#cccccc",
-            });
-            Themes.Add("PRemoteM", new ThemeConfig()
-            {
-                ThemeName = "PRemoteM",
-                PrimaryMidColor = "#102b3e",
-                PrimaryLightColor = "#445a68",
-                PrimaryDarkColor = "#0c2230",
-                PrimaryTextColor = "#FFFFFFFF",
-                AccentMidColor = "#FFE83D61",
-                AccentLightColor = "#FFED6884",
-                AccentDarkColor = "#FFB5304C",
-                AccentTextColor = "#FFFFFFFF",
-                BackgroundColor = "#ced8e1",
-                BackgroundTextColor = "#000000",
-            });
-            Themes.Add("SecretKey", new ThemeConfig()
-            {
-                ThemeName = "Light",
-                PrimaryMidColor = "#FF473368",
-                PrimaryLightColor = "#796090",
-                PrimaryDarkColor = "#382853",
-                PrimaryTextColor = "#FFFFFFFF",
-                AccentMidColor = "#FFEF6D3B",
-                AccentLightColor = "#FF9A63",
-                AccentDarkColor = "#BF572F",
-                AccentTextColor = "#FFFFFFFF",
-                BackgroundColor = "#FFF2F1EC",
-                BackgroundTextColor = "#000000",
-            });
-            Themes.Add("Greystone", new ThemeConfig()
-            {
-                ThemeName = "Greystone",
-                PrimaryMidColor = "#FFC7D0D5",
-                PrimaryLightColor = "#F9FDFD",
-                PrimaryDarkColor = "#9FA6AA",
-                PrimaryTextColor = "#FF1B2C3F",
-                AccentMidColor = "#FFFF7247",
-                AccentLightColor = "#FFED583A",
-                AccentDarkColor = "#CC5B38",
-                AccentTextColor = "#FFFFFFFF",
-                BackgroundColor = "#FFF5F5F5",
-                BackgroundTextColor = "#000000",
-            });
-            Themes.Add("Asphalt", new ThemeConfig()
-            {
-                ThemeName = "Asphalt",
-                PrimaryMidColor = "#FF393939",
-                PrimaryLightColor = "#6B6661",
-                PrimaryDarkColor = "#2D2D2D",
-                PrimaryTextColor = "#FFFFFFFF",
-                AccentMidColor = "#FFFF7247",
-                AccentLightColor = "#FFED583A",
-                AccentDarkColor = "#CC5B38",
-                AccentTextColor = "#FFFFFFFF",
-                BackgroundColor = "#FFF5F5F5",
-                BackgroundTextColor = "#000000",
-            });
-            Themes.Add("Wine", new ThemeConfig()
-            {
-                ThemeName = "Wine",
-                PrimaryMidColor = "#FF57112D",
-                PrimaryLightColor = "#893E55",
-                PrimaryDarkColor = "#450D24",
-                PrimaryTextColor = "#FFFFFFFF",
-                AccentMidColor = "#FFA82159",
-                AccentLightColor = "#DA4E81",
-                AccentDarkColor = "#861A47",
-                AccentTextColor = "#FFFFFFFF",
-                BackgroundColor = "#FFFDEAD9",
-                BackgroundTextColor = "#FF450D24",
-            });
-            Themes.Add("Forest", new ThemeConfig()
-            {
-                ThemeName = "Forest",
-                PrimaryMidColor = "#FF253938",
-                PrimaryLightColor = "#576660",
-                PrimaryDarkColor = "#1D2D2C",
-                PrimaryTextColor = "#FFFFFFFF",
-                AccentMidColor = "#FF5FA291",
-                AccentLightColor = "#91CFB9",
-                AccentDarkColor = "#4C8174",
-                AccentTextColor = "#FFFFFFFF",
-                BackgroundColor = "#FFF5F5F5",
-                BackgroundTextColor = "#FF303030",
-            });
-            Themes.Add("Soil", new ThemeConfig()
-            {
-                ThemeName = "Soil",
-                PrimaryMidColor = "#FF776245",
-                PrimaryLightColor = "#A98F6D",
-                PrimaryDarkColor = "#FF735E41",
-                PrimaryTextColor = "#FFFFFFFF",
-                AccentMidColor = "#FF0193B8",
-                AccentLightColor = "#33C0E0",
-                AccentDarkColor = "#007593",
-                AccentTextColor = "#FFFFFFFF",
-                BackgroundColor = "#FFCFC3B5",
-                BackgroundTextColor = "#FF080000",
-            });
 
+            Themes[THEME_SYSTEM] = new ThemeConfig
+            {
+                ThemeName = THEME_SYSTEM,
+                FontFamily = string.Empty,
+                FontSize = DEFAULT_FONT_SIZE,
+            };
+            Themes[THEME_LIGHT] = new ThemeConfig
+            {
+                ThemeName = THEME_LIGHT,
+                PrimaryMidColor = "#FFF3F3F3",
+                PrimaryLightColor = "#FFFFFFFF",
+                PrimaryDarkColor = "#FFEEEEEE",
+                PrimaryTextColor = "#E4000000",
+                AccentMidColor = "#FF0067C0",
+                AccentLightColor = "#FF0078D4",
+                AccentDarkColor = "#FF005A9E",
+                AccentTextColor = "#FFFFFFFF",
+                BackgroundColor = "#FFFAFAFA",
+                BackgroundTextColor = "#E4000000",
+                FontFamily = string.Empty,
+                FontSize = DEFAULT_FONT_SIZE,
+            };
+            Themes[THEME_DARK] = new ThemeConfig
+            {
+                ThemeName = THEME_DARK,
+                PrimaryMidColor = "#FF202020",
+                PrimaryLightColor = "#FF2D2D2D",
+                PrimaryDarkColor = "#FF1C1C1C",
+                PrimaryTextColor = "#FFFFFFFF",
+                AccentMidColor = "#FF60CDFF",
+                AccentLightColor = "#FF99EBFF",
+                AccentDarkColor = "#FF4CC2FF",
+                AccentTextColor = "#FF000000",
+                BackgroundColor = "#FF202020",
+                BackgroundTextColor = "#FFFFFFFF",
+                FontFamily = string.Empty,
+                FontSize = DEFAULT_FONT_SIZE,
+            };
+
+            defaultTheme.ThemeName = NormalizeThemeName(defaultTheme.ThemeName);
             CurrentTheme = defaultTheme;
+            _activeInstance = new WeakReference<ThemeService>(this);
+
+            EnsureSystemEventsHooked();
             ApplyTheme(defaultTheme);
+        }
+
+        public static string NormalizeThemeName(string? name)
+        {
+            if (string.Equals(name, THEME_LIGHT, StringComparison.OrdinalIgnoreCase))
+                return THEME_LIGHT;
+            if (string.Equals(name, THEME_DARK, StringComparison.OrdinalIgnoreCase))
+                return THEME_DARK;
+            return THEME_SYSTEM;
+        }
+
+        public static bool IsSystemDefaultFont(string? name)
+        {
+            return string.IsNullOrWhiteSpace(name)
+                   || string.Equals(name, "Default", StringComparison.OrdinalIgnoreCase)
+                   || string.Equals(name, "System", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static void EnsureSystemEventsHooked()
+        {
+            if (_systemEventsHooked)
+                return;
+            _systemEventsHooked = true;
+
+            FluentWindowHelper.SystemThemeChanged += OnSystemPreferenceChanged;
+            SystemParameters.StaticPropertyChanged += (_, args) =>
+            {
+                if (args.PropertyName == nameof(SystemParameters.WindowGlassColor)
+                    || args.PropertyName == nameof(SystemParameters.WindowGlassBrush))
+                {
+                    OnSystemPreferenceChanged();
+                }
+            };
+            try
+            {
+                SystemEvents.UserPreferenceChanged += (_, args) =>
+                {
+                    if (args.Category == UserPreferenceCategory.General || args.Category == UserPreferenceCategory.Color)
+                    {
+                        OnSystemPreferenceChanged();
+                    }
+                };
+            }
+            catch
+            {
+                // ignored
+            }
+        }
+
+        private static void OnSystemPreferenceChanged()
+        {
+            if (_activeInstance != null && _activeInstance.TryGetTarget(out var svc))
+            {
+                var dispatcher = Application.Current?.Dispatcher;
+                if (dispatcher == null)
+                    return;
+                dispatcher.BeginInvoke(() => svc.ApplyTheme(svc.CurrentTheme));
+            }
         }
 
         public void ApplyTheme(ThemeConfig theme)
         {
             const string resourceTypeKey = "__Resource_Type_Key";
             const string resourceTypeValue = "__Resource_Type_Value=theme";
-            void SetKey(IDictionary rd, string key, object value)
+
+            var normalized = NormalizeThemeName(theme.ThemeName);
+            theme.ThemeName = normalized;
+            CurrentTheme = theme;
+
+            var app = Application.Current;
+#if NET9_0_OR_GREATER
+            if (app != null)
             {
-                if (!rd.Contains(key))
-                    rd.Add(key, value);
-                else
-                    rd[key] = value;
+                var targetMode = normalized switch
+                {
+                    THEME_LIGHT => ThemeMode.Light,
+                    THEME_DARK => ThemeMode.Dark,
+                    _ => ThemeMode.System
+                };
+                if (app.ThemeMode != targetMode)
+                {
+                    app.ThemeMode = targetMode;
+                }
+            }
+#endif
+
+            bool isDark = FluentWindowHelper.IsEffectiveDarkMode();
+
+            static Color ReadColor(Application? a, string brushKey, Color fallback)
+            {
+                if (a?.TryFindResource(brushKey) is SolidColorBrush scb)
+                    return scb.Color;
+                if (a?.TryFindResource(brushKey) is Color c)
+                    return c;
+                return fallback;
             }
 
-            // create new theme resources
+            static SolidColorBrush MakeBrush(Color c)
+            {
+                var b = new SolidColorBrush(c);
+                b.Freeze();
+                return b;
+            }
+
+            static void SetKey(IDictionary rd, string key, object value)
+            {
+                rd[key] = value;
+            }
+
+            var bgColor = ReadColor(app, "ApplicationBackgroundColor", isDark ? Color.FromRgb(0x20, 0x20, 0x20) : Color.FromRgb(0xFA, 0xFA, 0xFA));
+            var primaryMidColor = ReadColor(app, "SolidBackgroundFillColorBase", isDark ? Color.FromRgb(0x20, 0x20, 0x20) : Color.FromRgb(0xF3, 0xF3, 0xF3));
+            var primaryDarkColor = ReadColor(app, "SolidBackgroundFillColorSecondary", isDark ? Color.FromRgb(0x1C, 0x1C, 0x1C) : Color.FromRgb(0xEE, 0xEE, 0xEE));
+            var primaryLightColor = ReadColor(app, "ControlFillColorSecondary", isDark ? Color.FromArgb(0x15, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x80, 0xF9, 0xF9, 0xF9));
+            var textPrimaryColor = ReadColor(app, "TextFillColorPrimary", isDark ? Colors.White : Color.FromArgb(0xE4, 0x00, 0x00, 0x00));
+            var borderColor = ReadColor(app, "CardStrokeColorDefault", isDark ? Color.FromArgb(0x19, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x0F, 0x00, 0x00, 0x00));
+
+            var accentMidColor = ReadColor(app, "AccentFillColorDefaultBrush", isDark ? Color.FromRgb(0x60, 0xCD, 0xFF) : Color.FromRgb(0x00, 0x67, 0xC0));
+            var accentLightColor = ReadColor(app, "AccentFillColorSecondaryBrush", accentMidColor);
+            var accentDarkColor = ReadColor(app, "AccentFillColorTertiaryBrush", accentMidColor);
+            var accentTextColor = ReadColor(app, "TextOnAccentFillColorPrimary", isDark ? Colors.Black : Colors.White);
+
+            // Keep ThemeConfig hex strings synchronized for any legacy callers reading them
+            theme.PrimaryMidColor = primaryMidColor.ToString();
+            theme.PrimaryLightColor = primaryLightColor.ToString();
+            theme.PrimaryDarkColor = primaryDarkColor.ToString();
+            theme.PrimaryTextColor = textPrimaryColor.ToString();
+            theme.AccentMidColor = accentMidColor.ToString();
+            theme.AccentLightColor = accentLightColor.ToString();
+            theme.AccentDarkColor = accentDarkColor.ToString();
+            theme.AccentTextColor = accentTextColor.ToString();
+            theme.BackgroundColor = bgColor.ToString();
+            theme.BackgroundTextColor = textPrimaryColor.ToString();
+
             var rd = new ResourceDictionary();
             SetKey(rd, resourceTypeKey, resourceTypeValue);
-            SetKey(rd, "PrimaryMidColor", ColorAndBrushHelper.HexColorToMediaColor(theme.PrimaryMidColor));
-            SetKey(rd, "PrimaryLightColor", ColorAndBrushHelper.HexColorToMediaColor(theme.PrimaryLightColor));
-            SetKey(rd, "PrimaryDarkColor", ColorAndBrushHelper.HexColorToMediaColor(theme.PrimaryDarkColor));
-            SetKey(rd, "PrimaryTextColor", ColorAndBrushHelper.HexColorToMediaColor(theme.PrimaryTextColor));
-            SetKey(rd, "AccentMidColor", ColorAndBrushHelper.HexColorToMediaColor(theme.AccentMidColor));
-            SetKey(rd, "AccentLightColor", ColorAndBrushHelper.HexColorToMediaColor(theme.AccentLightColor));
-            SetKey(rd, "AccentDarkColor", ColorAndBrushHelper.HexColorToMediaColor(theme.AccentDarkColor));
-            SetKey(rd, "AccentTextColor", ColorAndBrushHelper.HexColorToMediaColor(theme.AccentTextColor));
-            SetKey(rd, "BackgroundColor", ColorAndBrushHelper.HexColorToMediaColor(theme.BackgroundColor));
-            SetKey(rd, "BackgroundTextColor", ColorAndBrushHelper.HexColorToMediaColor(theme.BackgroundTextColor));
 
+            SetKey(rd, "PrimaryMidColor", primaryMidColor);
+            SetKey(rd, "PrimaryLightColor", primaryLightColor);
+            SetKey(rd, "PrimaryDarkColor", primaryDarkColor);
+            SetKey(rd, "PrimaryTextColor", textPrimaryColor);
+            SetKey(rd, "AccentMidColor", accentMidColor);
+            SetKey(rd, "AccentLightColor", accentLightColor);
+            SetKey(rd, "AccentDarkColor", accentDarkColor);
+            SetKey(rd, "AccentTextColor", accentTextColor);
+            SetKey(rd, "BackgroundColor", bgColor);
+            SetKey(rd, "BackgroundTextColor", textPrimaryColor);
+            SetKey(rd, "DefaultBorderColor", borderColor);
+            SetKey(rd, "PrimaryColor", accentMidColor);
+            SetKey(rd, "DarkPrimaryColor", accentDarkColor);
 
-            SetKey(rd, "PrimaryMidBrush", ColorAndBrushHelper.ColorToMediaBrush(theme.PrimaryMidColor));
-            SetKey(rd, "PrimaryLightBrush", ColorAndBrushHelper.ColorToMediaBrush(theme.PrimaryLightColor));
-            SetKey(rd, "PrimaryDarkBrush", ColorAndBrushHelper.ColorToMediaBrush(theme.PrimaryDarkColor));
-            SetKey(rd, "PrimaryTextBrush", ColorAndBrushHelper.ColorToMediaBrush(theme.PrimaryTextColor));
-            SetKey(rd, "AccentMidBrush", ColorAndBrushHelper.ColorToMediaBrush(theme.AccentMidColor));
-            SetKey(rd, "AccentLightBrush", ColorAndBrushHelper.ColorToMediaBrush(theme.AccentLightColor));
-            SetKey(rd, "AccentDarkBrush", ColorAndBrushHelper.ColorToMediaBrush(theme.AccentDarkColor));
-            SetKey(rd, "AccentTextBrush", ColorAndBrushHelper.ColorToMediaBrush(theme.AccentTextColor));
-            SetKey(rd, "BackgroundBrush", ColorAndBrushHelper.ColorToMediaBrush(theme.BackgroundColor));
-            SetKey(rd, "BackgroundTextBrush", ColorAndBrushHelper.ColorToMediaBrush(theme.BackgroundTextColor));
-
-            SetKey(rd, "PrimaryColor", ColorAndBrushHelper.HexColorToMediaColor(theme.AccentMidColor));
-            SetKey(rd, "DarkPrimaryColor", ColorAndBrushHelper.HexColorToMediaColor(theme.AccentDarkColor));
-            //SetKey(rd, "PrimaryDarkColor", ColorAndBrushHelper.HexColorToMediaColor(theme.AccentTextColor));
+            SetKey(rd, "PrimaryMidBrush", MakeBrush(primaryMidColor));
+            SetKey(rd, "PrimaryLightBrush", MakeBrush(primaryLightColor));
+            SetKey(rd, "PrimaryDarkBrush", MakeBrush(primaryDarkColor));
+            SetKey(rd, "PrimaryTextBrush", MakeBrush(textPrimaryColor));
+            SetKey(rd, "AccentMidBrush", MakeBrush(accentMidColor));
+            SetKey(rd, "AccentLightBrush", MakeBrush(accentLightColor));
+            SetKey(rd, "AccentDarkBrush", MakeBrush(accentDarkColor));
+            SetKey(rd, "AccentTextBrush", MakeBrush(accentTextColor));
+            SetKey(rd, "BackgroundBrush", MakeBrush(bgColor));
+            SetKey(rd, "BackgroundTextBrush", MakeBrush(textPrimaryColor));
+            SetKey(rd, "DefaultBorderBrush", MakeBrush(borderColor));
 
             var font = GetFontFamily(theme.FontFamily);
             SetKey(rd, "GlobalFontFamily", font);
-            theme.FontSize = Math.Max(10, theme.FontSize);
-            double globalFontSizeSmall = Math.Min(20.0, theme.FontSize - 2.0);
-            double globalFontSizeBody = Math.Min(20.0, theme.FontSize);
-            double globalFontSizeSubtitle = Math.Min(20.0, theme.FontSize + 2.0);
-            double globalFontSizeTitle = Math.Min(20.0, theme.FontSize + 6.0);
-            SetKey(rd, "GlobalFontSizeTitle", globalFontSizeTitle);
-            SetKey(rd, "GlobalFontSizeSubtitle", globalFontSizeSubtitle);
-            SetKey(rd, "GlobalFontSizeBody", globalFontSizeBody);
-            SetKey(rd, "GlobalFontSizeSmall", globalFontSizeSmall);
+            theme.FontSize = Math.Clamp(theme.FontSize, 10, 20);
+            double body = theme.FontSize;
+            SetKey(rd, "GlobalFontSizeSmall", Math.Max(10.5, body - 1.5));
+            SetKey(rd, "GlobalFontSizeBody", body);
+            SetKey(rd, "GlobalFontSizeSubtitle", Math.Min(22.0, body + 2.0));
+            SetKey(rd, "GlobalFontSizeTitle", Math.Min(28.0, body + 7.0));
 
-
-
-
-
-            // remove old theme resources
-            var rs = _appResourceDictionary.MergedDictionaries.Where(o =>
-                (o?.Source?.IsAbsoluteUri == true && o.Source.AbsolutePath.ToLower().IndexOf("Default.xaml", StringComparison.OrdinalIgnoreCase) >= 0)
-                || o?[resourceTypeKey]?.ToString() == resourceTypeValue).ToArray();
-            foreach (var r in rs)
+            var existing = _appResourceDictionary.MergedDictionaries
+                .Where(o => o?[resourceTypeKey]?.ToString() == resourceTypeValue)
+                .ToArray();
+            foreach (var old in existing)
             {
-                _appResourceDictionary.MergedDictionaries.Remove(r);
+                _appResourceDictionary.MergedDictionaries.Remove(old);
             }
-
-            // add new theme resources
             _appResourceDictionary.MergedDictionaries.Add(rd);
+
+            FluentWindowHelper.RefreshAllWindows();
         }
 
-        private static FontFamily GetFontFamily(string name)
+        private static FontFamily GetFontFamily(string? name)
         {
-            // set default font family
-            var fontFamily = Fonts.SystemFontFamilies.FirstOrDefault(x => string.Equals(x.Source, name, StringComparison.CurrentCultureIgnoreCase));
-            fontFamily ??= Fonts.SystemFontFamilies.FirstOrDefault(x => string.Equals(x.Source, "Microsoft YaHei", StringComparison.CurrentCultureIgnoreCase));
-            fontFamily ??= Fonts.SystemFontFamilies.FirstOrDefault(x => x.Source.EndsWith("YaHei", StringComparison.OrdinalIgnoreCase));
-            fontFamily ??= Fonts.SystemFontFamilies.FirstOrDefault(x => x.Source.IndexOf("YaHei", StringComparison.OrdinalIgnoreCase) >= 0);
-            fontFamily ??= Fonts.SystemFontFamilies.FirstOrDefault(x => x.Source.IndexOf("雅黑", StringComparison.OrdinalIgnoreCase) >= 0);
-            fontFamily ??= Fonts.SystemFontFamilies.FirstOrDefault(x => x.Source.IndexOf("雅黑", StringComparison.OrdinalIgnoreCase) >= 0);
+            if (IsSystemDefaultFont(name))
+            {
+                return new FontFamily(DEFAULT_FONT_FAMILY_COMPOSITE);
+            }
 
-            return fontFamily ?? Fonts.SystemFontFamilies.First();
+            var match = Fonts.SystemFontFamilies.FirstOrDefault(x => string.Equals(x.Source, name, StringComparison.CurrentCultureIgnoreCase));
+            if (match != null)
+            {
+                return new FontFamily($"{match.Source}, {DEFAULT_FONT_FAMILY_COMPOSITE}");
+            }
+
+            return new FontFamily(DEFAULT_FONT_FAMILY_COMPOSITE);
         }
     }
 }

@@ -23,6 +23,7 @@ namespace _1RM.View.Settings.Theme
         public ThemeSettingView()
         {
             InitializeComponent();
+            Loaded += (_, _) => (DataContext as ThemeSettingViewModel)?.RefreshLocalizedLabels();
         }
     }
 }

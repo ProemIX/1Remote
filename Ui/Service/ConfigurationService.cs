@@ -143,23 +143,23 @@ namespace _1RM.Service
 
     public class ThemeConfig
     {
-        public string ThemeName = "Dark";
+        public string ThemeName = ThemeService.THEME_SYSTEM;
 
-        public string PrimaryMidColor = "#323233";
-        public string PrimaryLightColor = "#474748";
-        public string PrimaryDarkColor = "#2d2d2d";
-        public string PrimaryTextColor = "#cccccc";
+        public string PrimaryMidColor = "#FF202020";
+        public string PrimaryLightColor = "#FF2D2D2D";
+        public string PrimaryDarkColor = "#FF1C1C1C";
+        public string PrimaryTextColor = "#FFFFFFFF";
 
-        public string AccentMidColor = "#FF007ACC";
-        public string AccentLightColor = "#FF32A7F4";
-        public string AccentDarkColor = "#FF0061A3";
+        public string AccentMidColor = "#FF0067C0";
+        public string AccentLightColor = "#FF0078D4";
+        public string AccentDarkColor = "#FF005A9E";
         public string AccentTextColor = "#FFFFFFFF";
 
-        public string BackgroundColor = "#1e1e1e";
-        public string BackgroundTextColor = "#cccccc";
+        public string BackgroundColor = "#FF202020";
+        public string BackgroundTextColor = "#FFFFFFFF";
 
-        public string FontFamily = "Microsoft YaHei";
-        public int FontSize = 12;
+        public string FontFamily = string.Empty;
+        public int FontSize = ThemeService.DEFAULT_FONT_SIZE;
 
         #region GetColor
         public System.Windows.Media.Color GetPrimaryMidColor => ColorAndBrushHelper.HexColorToMediaColor(PrimaryMidColor);
@@ -204,19 +204,23 @@ namespace _1RM.Service
 
         private void RegulateTheme()
         {
-            if (string.IsNullOrEmpty(Theme.ThemeName))
-                Theme.ThemeName = "Dark";
+            Theme.ThemeName = ThemeService.NormalizeThemeName(Theme.ThemeName);
 
             if (Theme.FontSize < 10)
                 Theme.FontSize = 10;
             if (Theme.FontSize > 20)
                 Theme.FontSize = 20;
 
-            var ff = Theme.FontFamily;
-            var f = Fonts.SystemFontFamilies.FirstOrDefault(x => string.Equals(x.Source, ff, StringComparison.CurrentCultureIgnoreCase)) ??
-                    Fonts.SystemFontFamilies.FirstOrDefault(x => x.Source.EndsWith("YaHei", StringComparison.OrdinalIgnoreCase)) ??
-                    Fonts.SystemFontFamilies.First();
-            Theme.FontFamily = f.Source;
+            if (ThemeService.IsSystemDefaultFont(Theme.FontFamily))
+            {
+                Theme.FontFamily = string.Empty;
+            }
+            else
+            {
+                var ff = Theme.FontFamily;
+                var f = Fonts.SystemFontFamilies.FirstOrDefault(x => string.Equals(x.Source, ff, StringComparison.CurrentCultureIgnoreCase));
+                Theme.FontFamily = f?.Source ?? string.Empty;
+            }
         }
     }
 

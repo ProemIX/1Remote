@@ -98,15 +98,16 @@ namespace _1RM.View.Guidance
             set => SetAndNotifyIfChanged(ref _configuration.General.ConfirmBeforeClosingSession, value);
         }
 
-        public List<string> ThemeList => _themeService.Themes.Select(x => x.Key).ToList();
+        public List<string> ThemeList => _themeService.Themes.Keys.ToList();
         public string ThemeName
         {
-            get => _configuration.Theme.ThemeName;
+            get => ThemeService.NormalizeThemeName(_configuration.Theme.ThemeName);
             set
             {
-                if (SetAndNotifyIfChanged(ref _configuration.Theme.ThemeName, value))
+                var normalized = ThemeService.NormalizeThemeName(value);
+                if (SetAndNotifyIfChanged(ref _configuration.Theme.ThemeName, normalized))
                 {
-                    SetTheme(value);
+                    SetTheme(normalized);
                 }
             }
         }
@@ -126,18 +127,7 @@ namespace _1RM.View.Guidance
 
         private void SetTheme(string name)
         {
-            Debug.Assert(_themeService.Themes.ContainsKey(name));
-            var theme = _themeService.Themes[name];
-            _configuration.Theme.PrimaryMidColor = theme.PrimaryMidColor;
-            _configuration.Theme.PrimaryLightColor = theme.PrimaryLightColor;
-            _configuration.Theme.PrimaryDarkColor = theme.PrimaryDarkColor;
-            _configuration.Theme.PrimaryTextColor = theme.PrimaryTextColor;
-            _configuration.Theme.AccentMidColor = theme.AccentMidColor;
-            _configuration.Theme.AccentLightColor = theme.AccentLightColor;
-            _configuration.Theme.AccentDarkColor = theme.AccentDarkColor;
-            _configuration.Theme.AccentTextColor = theme.AccentTextColor;
-            _configuration.Theme.BackgroundColor = theme.BackgroundColor;
-            _configuration.Theme.BackgroundTextColor = theme.BackgroundTextColor;
+            _configuration.Theme.ThemeName = ThemeService.NormalizeThemeName(name);
             _themeService.ApplyTheme(_configuration.Theme);
         }
     }

@@ -76,9 +76,6 @@ namespace _1RM.View.ErrorReport
 
         private void Init()
         {
-            WinGrid.PreviewMouseDown += WinTitleBar_OnPreviewMouseDown;
-            WinGrid.PreviewMouseMove += WinTitleBar_OnPreviewMouseMove;
-
             IconCopyDone.Opacity = IconSaveDone.Opacity = 0;
 
             BtnClose.Click += (sender, args) =>

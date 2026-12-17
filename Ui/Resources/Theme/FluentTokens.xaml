@@ -1,0 +1,73 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Typography -->
+    <FontFamily x:Key="GlobalFontFamily">Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="GlobalDisplayFontFamily">Segoe UI Variable Display, Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="GlobalMonoFontFamily">Cascadia Mono, Consolas, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="FluentIconFontFamily">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <system:Double x:Key="GlobalFontSizeTitle">20</system:Double>
+    <system:Double x:Key="GlobalFontSizeSubtitle">15</system:Double>
+    <system:Double x:Key="GlobalFontSizeBody">13</system:Double>
+    <system:Double x:Key="GlobalFontSizeSmall">11.5</system:Double>
+
+    <!-- Sizing & Corner Radii (Fluent 2) -->
+    <system:Double x:Key="DefaultControlHeight">32</system:Double>
+    <Thickness x:Key="DefaultControlPadding">11,5</Thickness>
+    <Thickness x:Key="DefaultInputPadding">10,5,10,6</Thickness>
+    <system:Double x:Key="DefaultCornerRadiusValue">4</system:Double>
+    <CornerRadius x:Key="DefaultCornerRadius">4</CornerRadius>
+    <CornerRadius x:Key="CardCornerRadius">8</CornerRadius>
+    <CornerRadius x:Key="SettingsCardCornerRadius">4</CornerRadius>
+    <CornerRadius x:Key="DialogCornerRadius">8</CornerRadius>
+    <CornerRadius x:Key="PillCornerRadius">12</CornerRadius>
+    <system:Double x:Key="ScrollBarWidthMouseOver">12</system:Double>
+
+    <!-- Win11 Caption Close Button Constants -->
+    <SolidColorBrush x:Key="FluentCaptionCloseHoverBrush" Color="#FFC42B1C" />
+    <SolidColorBrush x:Key="FluentCaptionClosePressedBrush" Color="#B3C42B1C" />
+    <SolidColorBrush x:Key="FluentCaptionCloseForegroundBrush" Color="#FFFFFFFF" />
+
+    <!-- Subtle Fluent 2 Elevation Shadows (used on Popups & Layered Launcher Cards) -->
+    <Color x:Key="EffectShadowColor">#FF000000</Color>
+    <DropShadowEffect x:Key="EffectShadow1" BlurRadius="6" ShadowDepth="1" Direction="270" Color="#FF000000" Opacity="0.10" RenderingBias="Performance" />
+    <DropShadowEffect x:Key="EffectShadow2" BlurRadius="12" ShadowDepth="2" Direction="270" Color="#FF000000" Opacity="0.14" RenderingBias="Performance" />
+    <DropShadowEffect x:Key="EffectShadow3" BlurRadius="20" ShadowDepth="4" Direction="270" Color="#FF000000" Opacity="0.18" RenderingBias="Performance" />
+    <DropShadowEffect x:Key="EffectShadow4" BlurRadius="32" ShadowDepth="8" Direction="270" Color="#FF000000" Opacity="0.22" RenderingBias="Performance" />
+    <DropShadowEffect x:Key="EffectShadow5" BlurRadius="44" ShadowDepth="12" Direction="270" Color="#FF000000" Opacity="0.28" RenderingBias="Performance" />
+
+    <!-- Legacy 1Remote Color & Brush Tokens (updated dynamically by ThemeService from PresentationFramework.Fluent) -->
+    <Color x:Key="PrimaryLightColor">#80F9F9F9</Color>
+    <Color x:Key="PrimaryMidColor">#FFF3F3F3</Color>
+    <Color x:Key="PrimaryDarkColor">#FFEEEEEE</Color>
+    <Color x:Key="PrimaryTextColor">#E4000000</Color>
+
+    <Color x:Key="AccentLightColor">#FF0067C0</Color>
+    <Color x:Key="AccentMidColor">#FF0067C0</Color>
+    <Color x:Key="AccentDarkColor">#FF005A9E</Color>
+    <Color x:Key="AccentTextColor">#FFFFFFFF</Color>
+
+    <Color x:Key="BackgroundColor">#FFFAFAFA</Color>
+    <Color x:Key="BackgroundTextColor">#E4000000</Color>
+    <Color x:Key="DefaultBorderColor">#0F000000</Color>
+
+    <Color x:Key="PrimaryColor">#FF0067C0</Color>
+    <Color x:Key="DarkPrimaryColor">#FF005A9E</Color>
+
+    <SolidColorBrush x:Key="PrimaryLightBrush" Color="{DynamicResource ControlFillColorSecondary}" />
+    <SolidColorBrush x:Key="PrimaryMidBrush" Color="{DynamicResource SolidBackgroundFillColorBase}" />
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{DynamicResource SolidBackgroundFillColorSecondary}" />
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="{DynamicResource TextFillColorPrimary}" />
+
+    <SolidColorBrush x:Key="AccentLightBrush" Color="{DynamicResource AccentLightColor}" />
+    <SolidColorBrush x:Key="AccentMidBrush" Color="{DynamicResource AccentMidColor}" />
+    <SolidColorBrush x:Key="AccentDarkBrush" Color="{DynamicResource AccentDarkColor}" />
+    <SolidColorBrush x:Key="AccentTextBrush" Color="{DynamicResource TextOnAccentFillColorPrimary}" />
+
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{DynamicResource ApplicationBackgroundColor}" />
+    <SolidColorBrush x:Key="BackgroundTextBrush" Color="{DynamicResource TextFillColorPrimary}" />
+    <SolidColorBrush x:Key="DefaultBorderBrush" Color="{DynamicResource CardStrokeColorDefault}" />
+
+</ResourceDictionary>

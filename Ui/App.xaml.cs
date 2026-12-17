@@ -53,6 +53,9 @@ namespace _1RM
 #endif
             AppStartupHelper.Init(argss); // in this method, it will call Environment.Exit() if needed
             var application = new App();
+#if NET9_0_OR_GREATER
+            application.ThemeMode = ThemeMode.System;
+#endif
             application.InitializeComponent();
             application.Run();
         }

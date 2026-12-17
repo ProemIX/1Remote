@@ -1,228 +1,263 @@
 ﻿<UserControl x:Class="_1RM.View.Launcher.ServerSelectionsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:_1RM.View.Launcher"
              xmlns:model="clr-namespace:_1RM.Model"
              xmlns:view="clr-namespace:_1RM.View"
-             xmlns:attachProperty="clr-namespace:Shawn.Utils.WpfResources.Theme.AttachProperty;assembly=Shawn.Utils.WpfResources"
              xmlns:s="https://github.com/canton7/Stylet"
-             mc:Ignorable="d" 
+             mc:Ignorable="d"
              d:DataContext="{d:DesignInstance local:ServerSelectionsViewModel}"
              d:DesignHeight="450" d:DesignWidth="400">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary  Source="LauncherDictionary.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="LauncherDictionary.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <VisualBrush x:Key="HintText" TileMode="None" Stretch="None" AlignmentX="Left">
-                <VisualBrush.Visual>
-                    <Grid VerticalAlignment="Center">
-                        <TextBlock Style="{StaticResource TextBlockBase}" FontStyle="Italic" Text="{DynamicResource filter_mainwindow}" Foreground="Black" Opacity="0.5" FontSize="{DynamicResource GlobalFontSizeTitle}" />
-                        <TextBlock Style="{StaticResource TextBlockBase}" FontStyle="Italic" Text="{DynamicResource filter_mainwindow}" Foreground="White" Opacity="0.5" FontSize="{DynamicResource GlobalFontSizeTitle}" />
-                    </Grid>
-                </VisualBrush.Visual>
-            </VisualBrush>
-
-            <Style x:Key="SearchBoxTbKeyWordStyle" TargetType="TextBox" BasedOn="{StaticResource SearchBoxTbKeyWordStyleBase}">
-                <Style.Triggers>
-                    <Trigger Property="Text" Value="{x:Null}">
-                        <Setter Property="Background" Value="{StaticResource HintText}" />
-                    </Trigger>
-                    <Trigger Property="Text" Value="">
-                        <Setter Property="Background" Value="{StaticResource HintText}" />
-                    </Trigger>
-                </Style.Triggers>
-            </Style>
-
+            <Style x:Key="SearchBoxTbKeyWordStyle" TargetType="TextBox" BasedOn="{StaticResource SearchBoxTbKeyWordStyleBase}" />
 
             <Style x:Key="TextBlockTagStringStyle" TargetType="TextBlock" BasedOn="{StaticResource TextBlockBase}">
-                <Setter Property="Opacity" Value="0.5"></Setter>
-                <Setter Property="FontSize" Value="10"></Setter>
-                <Setter Property="VerticalAlignment" Value="Center"></Setter>
-                <Setter Property="TextTrimming" Value="CharacterEllipsis"></Setter>
-                <Setter Property="Margin" Value="5 0 0 0"></Setter>
-                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"></Setter>
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ListBoxItem}}, Path=IsSelected}" Value="True">
-                        <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}"></Setter>
-                        <Setter Property="Opacity" Value="0.8"></Setter>
-                    </DataTrigger>
-                </Style.Triggers>
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="Margin" Value="6,0,0,0" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
             </Style>
 
             <Style x:Key="TextBlocProtocolNameStyle" TargetType="TextBlock" BasedOn="{StaticResource TextBlockBase}">
-                <Setter Property="Opacity" Value="0.3"></Setter>
-                <Setter Property="FontSize" Value="16"></Setter>
-                <Setter Property="FontWeight" Value="Bold"></Setter>
-                <Setter Property="HorizontalAlignment" Value="Right"></Setter>
-                <Setter Property="VerticalAlignment" Value="Center"></Setter>
-                <Setter Property="TextTrimming" Value="CharacterEllipsis"></Setter>
-                <Setter Property="TextAlignment" Value="Right"></Setter>
-                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"></Setter>
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ListBoxItem}}, Path=IsSelected}" Value="True">
-                        <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}"></Setter>
-                        <Setter Property="Opacity" Value="0.7"></Setter>
-                    </DataTrigger>
-                </Style.Triggers>
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
             </Style>
 
             <DataTemplate DataType="{x:Type view:ProtocolBaseViewModel}">
-                <Grid Height="{x:Static view:LauncherWindowViewModel.LAUNCHER_SERVER_LIST_ITEM_HEIGHT}"
-                      Width="{x:Static view:LauncherWindowViewModel.LAUNCHER_LIST_AREA_WIDTH}">
+                <Grid Height="36" Margin="10,0,8,0">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"></ColumnDefinition>
-                        <ColumnDefinition Width="*"></ColumnDefinition> <!-- Main title -->
-                        <ColumnDefinition Width="Auto"></ColumnDefinition> <!-- Tag auto size -->
-                        <ColumnDefinition Width="Auto"></ColumnDefinition> <!--Note button-->
-                        <ColumnDefinition Width="50"></ColumnDefinition> <!--Protocol-->
-                        <ColumnDefinition Width="10"></ColumnDefinition> <!--placeholder-->
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="*"></RowDefinition>
-                        <RowDefinition Height="Auto"></RowDefinition>
-                    </Grid.RowDefinitions>
 
-                    <Image Width="30" Height="30" Margin="5 0" RenderOptions.BitmapScalingMode="HighQuality"
-                           Grid.Column="0" Grid.RowSpan="2"
-                           Source="{Binding Server.IconImg}"></Image>
+                    <!-- Server icon -->
+                    <Image Grid.Column="0"
+                           Width="24"
+                           Height="24"
+                           Margin="2,0,10,0"
+                           VerticalAlignment="Center"
+                           RenderOptions.BitmapScalingMode="HighQuality"
+                           Source="{Binding Server.IconImg}" />
 
-                    <!--main title-->
-                    <ContentControl Grid.Row="0" 
-                                    Grid.Column="1" Grid.ColumnSpan="2"
-                                    ToolTip="{Binding DisplayName}"
-                                    s:View.Model="{Binding LauncherMainTitleViewModel}">
-                        <ContentControl.Resources>
-                            <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockBase}">
-                                <Setter Property="Opacity" Value="0.8"></Setter>
-                                <Setter Property="FontSize" Value="18"></Setter>
-                                <Setter Property="VerticalAlignment" Value="Center"></Setter>
-                                <Setter Property="TextTrimming" Value="CharacterEllipsis"></Setter>
-                                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"></Setter>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ListBoxItem}}, Path=IsSelected}" Value="True">
-                                        <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}"></Setter>
-                                        <Setter Property="Opacity" Value="1"></Setter>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </ContentControl.Resources>
-                    </ContentControl>
+                    <!-- Title + Subtitle + Tags -->
+                    <Grid Grid.Column="1" VerticalAlignment="Center">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
 
-                    <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4">
-
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"></ColumnDefinition>
-                            <ColumnDefinition Width="Auto"></ColumnDefinition>
-                        </Grid.ColumnDefinitions>
-                        <!--subtitle-->
-                        <ContentControl Grid.Column="0"
-                                        ToolTip="{Binding SubTitle}"
-                                        Opacity="0.8" s:View.Model="{Binding LauncherSubTitleViewModel}"
-                                        Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:ServerSelectionsView}}, Path=DataContext.ShowCredentials, Converter={StaticResource ConverterBool2Visible}}">
+                        <ContentControl Grid.Row="0"
+                                        Focusable="False"
+                                        ToolTip="{Binding DisplayName}"
+                                        s:View.Model="{Binding LauncherMainTitleViewModel}">
                             <ContentControl.Resources>
                                 <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockBase}">
-                                    <Setter Property="Opacity" Value="0.6"></Setter>
-                                    <Setter Property="FontSize" Value="12"></Setter>
-                                    <Setter Property="VerticalAlignment" Value="Center"></Setter>
-                                    <Setter Property="TextTrimming" Value="CharacterEllipsis"></Setter>
-                                    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"></Setter>
+                                    <Setter Property="FontSize" Value="13.5" />
+                                    <Setter Property="FontWeight" Value="Medium" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ListBoxItem}}, Path=IsSelected}" Value="True">
-                                            <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}"></Setter>
-                                            <Setter Property="Opacity" Value="1"></Setter>
+                                            <Setter Property="FontWeight" Value="SemiBold" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </ContentControl.Resources>
                         </ContentControl>
-                        <!--tags-->
-                        <TextBlock Grid.Column="1"
-                                   VerticalAlignment="Bottom"
-                                   Margin="10 0 0 0"
-                                   MaxWidth="120"
-                                   Text="{Binding TagString}"
-                                   Style="{StaticResource TextBlockTagStringStyle}"
-                                   ToolTip="{Binding TagString}">
-                        </TextBlock>
+
+                        <Grid Grid.Row="1" Margin="0,1,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <ContentControl Grid.Column="0"
+                                            Focusable="False"
+                                            ToolTip="{Binding SubTitle}"
+                                            s:View.Model="{Binding LauncherSubTitleViewModel}"
+                                            Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:ServerSelectionsView}}, Path=DataContext.ShowCredentials, Converter={StaticResource ConverterBool2Visible}}">
+                                <ContentControl.Resources>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockBase}">
+                                        <Setter Property="FontSize" Value="11.5" />
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    </Style>
+                                </ContentControl.Resources>
+                            </ContentControl>
+
+                            <TextBlock Grid.Column="1"
+                                       VerticalAlignment="Center"
+                                       MaxWidth="110"
+                                       Text="{Binding TagString}"
+                                       Style="{StaticResource TextBlockTagStringStyle}"
+                                       ToolTip="{Binding TagString}" />
+                        </Grid>
                     </Grid>
 
-
-                    <!--data source-->
-                    <TextBlock Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="4"
-                               HorizontalAlignment="Right"
-                               VerticalAlignment="Top"
-                               Text="{Binding DataSourceNameForLauncher}"
-                               Style="{StaticResource TextBlockTagStringStyle}"
-                               Opacity="0.15"
-                               >
-                    </TextBlock>
-
-
-
-
-
-
-                    <!--Note button-->
-                    <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="3" Background="Transparent" ToolTip="press '←' key to show/hide Note"
-                            attachProperty:VisionElement.BackgroundAccent="Transparent"
-                            attachProperty:VisionElement.BackgroundOnMouseDown="Transparent"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            attachProperty:VisionElement.Opacity="0.8"
-                            attachProperty:VisionElement.OpacityAccent="0.9"
+                    <!-- Note button -->
+                    <Button Grid.Column="2"
+                            Style="{StaticResource FluentCompactIconButtonStyle}"
+                            Width="24"
+                            Height="24"
+                            Margin="4,0,2,0"
+                            Focusable="False"
+                            ToolTip="press '←' key to show/hide Note"
+                            Content="&#xE70B;"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                             Visibility="{Binding Server.Note, Converter={StaticResource ConverterNoteToVisibility}}"
                             Tag="{Binding Server.Id}"
                             PreviewMouseDown="ButtonShowNote_OnClick"
                             Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=view:LauncherWindowView}, Path=DataContext.ServerSelectionsViewModel.CmdShowNoteField}"
-                            Style="{StaticResource ButtonBarPrimaryStyle}"
-                            IsEnabled="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=view:LauncherWindowView}, Path=DataContext.ServerSelectionsViewModel.IsShowNoteFieldEnabled}"
-                    >
-                        <Path Data="{StaticResource NoteGeometry}"
-                              Width="16" Height="16"
-                              Stroke="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType=Button}}"
-                              Fill="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType=Button}}"
-                              StrokeThickness="0" Stretch="Uniform" />
-                    </Button>
+                            IsEnabled="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=view:LauncherWindowView}, Path=DataContext.ServerSelectionsViewModel.IsShowNoteFieldEnabled}" />
 
-                    <!--ProtocolDisplayName-->
-                    <Viewbox Grid.Row="0" Grid.RowSpan="2" Grid.Column="4"
-                             Width="50"
-                             VerticalAlignment="Center"
-                             HorizontalAlignment="Right"
-                             StretchDirection="DownOnly" Stretch="Uniform">
-                        <TextBlock Text="{Binding Server.ProtocolDisplayName}" 
-                                   Style="{StaticResource TextBlocProtocolNameStyle}"/>
-                    </Viewbox>
+                    <!-- Protocol badge + subtle data source -->
+                    <StackPanel Grid.Column="3"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Right"
+                                Margin="6,0,2,0">
+                        <Border Style="{StaticResource FluentBadgeBorderStyle}"
+                                HorizontalAlignment="Right"
+                                MinWidth="42"
+                                Padding="6,1">
+                            <TextBlock Text="{Binding Server.ProtocolDisplayName}"
+                                       Style="{StaticResource TextBlocProtocolNameStyle}" />
+                        </Border>
+                        <TextBlock HorizontalAlignment="Right"
+                                   Text="{Binding DataSourceNameForLauncher}"
+                                   FontSize="9.5"
+                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                   Margin="0,1,0,0"
+                                   TextTrimming="CharacterEllipsis"
+                                   MaxWidth="72">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockBase}">
+                                    <Style.Triggers>
+                                        <Trigger Property="Text" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </Trigger>
+                                        <Trigger Property="Text" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
                 </Grid>
             </DataTemplate>
-
         </ResourceDictionary>
     </UserControl.Resources>
-    <Grid Background="{DynamicResource PrimaryMidBrush}">
 
-        <!--servers list title-->
+    <Grid Background="Transparent">
+        <!-- Servers list view -->
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"></RowDefinition>
-                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
             <Grid Name="GridKeyword"
-                  Width="{x:Static view:LauncherWindowViewModel.LAUNCHER_LIST_AREA_WIDTH}" 
+                  Width="{x:Static view:LauncherWindowViewModel.LAUNCHER_LIST_AREA_WIDTH}"
                   Height="{x:Static view:LauncherWindowViewModel.LAUNCHER_GRID_KEYWORD_HEIGHT}">
-                <TextBox Name="TbKeyWord"
-                         Foreground="{DynamicResource PrimaryTextBrush}"
-                         PreviewKeyDown="TbKeyWord_OnPreviewKeyDown"
-                         Margin="10 0 0 0"
-                         Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}"
-                         Style="{StaticResource SearchBoxTbKeyWordStyle}"></TextBox>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-                <!-- show tags -->
-                <Grid Height="40" HorizontalAlignment="Right" Visibility="{Binding TagFilters.Count, Converter={StaticResource ConverterEqual2Collapsed}, ConverterParameter='0'}">
+                <!-- Search magnifying glass -->
+                <TextBlock Grid.Column="0"
+                           FontFamily="{DynamicResource FluentIconFontFamily}"
+                           FontSize="15"
+                           Text="&#xE721;"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           VerticalAlignment="Center"
+                           Margin="14,0,10,0"
+                           IsHitTestVisible="False" />
+
+                <!-- Placeholder + Search input -->
+                <Grid Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource filter_mainwindow}"
+                               FontFamily="{DynamicResource GlobalFontFamily}"
+                               FontSize="14.5"
+                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis"
+                               IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockBase}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=TbKeyWord, Path=Text}" Value="">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ElementName=TbKeyWord, Path=Text}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <TextBox Name="TbKeyWord"
+                             PreviewKeyDown="TbKeyWord_OnPreviewKeyDown"
+                             Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource SearchBoxTbKeyWordStyle}" />
+                </Grid>
+
+                <!-- Subtle Tab hint badge when empty & no tag filters -->
+                <Border Grid.Column="2"
+                        Margin="6,0,12,0"
+                        Padding="6,2"
+                        IsHitTestVisible="False"
+                        Visibility="{Binding TagFilters.Count, Converter={StaticResource ConverterEqual2Visible}, ConverterParameter='0'}">
+                    <Border.Style>
+                        <Style TargetType="Border" BasedOn="{StaticResource FluentBadgeBorderStyle}">
+                            <Setter Property="Opacity" Value="0" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=TbKeyWord, Path=Text}" Value="">
+                                    <Setter Property="Opacity" Value="0.85" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Tab"
+                                   FontSize="10.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
+                                   FontSize="10"
+                                   Text="&#xE945;"
+                                   Margin="4,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Active Tag Filters -->
+                <Grid Grid.Column="2"
+                      Height="40"
+                      Margin="4,0,10,0"
+                      HorizontalAlignment="Right"
+                      Visibility="{Binding TagFilters.Count, Converter={StaticResource ConverterEqual2Collapsed}, ConverterParameter='0'}">
                     <ItemsControl VerticalAlignment="Center" HorizontalAlignment="Center" ItemsSource="{Binding TagFilters}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
@@ -231,11 +266,18 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="model:TagFilter">
-                                <Border VerticalAlignment="Center" Background="{DynamicResource AccentMidBrush}" CornerRadius="5" Margin="3 0">
+                                <Border VerticalAlignment="Center"
+                                        Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                        CornerRadius="4"
+                                        Padding="6,2"
+                                        Margin="2,0">
                                     <Grid ToolTip="{Binding TagName}">
-                                        <TextBlock Text="{Binding TagName}" 
-                                                   Foreground="{DynamicResource AccentTextBrush}" 
-                                                   VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5">
+                                        <TextBlock Text="{Binding TagName}"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                                   VerticalAlignment="Center"
+                                                   HorizontalAlignment="Center">
                                             <TextBlock.Style>
                                                 <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockBase}">
                                                     <Style.Triggers>
@@ -245,7 +287,7 @@
                                                                     <TextDecorationCollection>
                                                                         <TextDecoration Location="Strikethrough">
                                                                             <TextDecoration.Pen>
-                                                                                <Pen Brush="{DynamicResource PrimaryMidBrush}" Thickness="3"></Pen>
+                                                                                <Pen Brush="{DynamicResource TextOnAccentFillColorPrimaryBrush}" Thickness="2" />
                                                                             </TextDecoration.Pen>
                                                                         </TextDecoration>
                                                                     </TextDecorationCollection>
@@ -262,10 +304,16 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </Grid>
+
+                <!-- Subtle divider below search bar -->
+                <Border Grid.Column="0" Grid.ColumnSpan="3"
+                        VerticalAlignment="Bottom"
+                        Height="1"
+                        Background="{DynamicResource DividerStrokeColorDefaultBrush}"
+                        IsHitTestVisible="False" />
             </Grid>
 
-
-            <!--servers list body-->
+            <!-- Servers list body -->
             <ListBox x:Name="ListBoxSelections"
                      Grid.Row="1"
                      Grid.IsSharedSizeScope="True"
@@ -274,82 +322,87 @@
                      PreviewMouseLeftButtonDown="ListBoxSelections_OnPreviewMouseLeftButtonDown"
                      SelectedIndex="{Binding SelectedIndex}"
                      ItemsSource="{Binding VmServerList}"
-                     Style="{StaticResource SearchBoxSelectionList}">
-            </ListBox>
-
+                     Style="{StaticResource SearchBoxSelectionList}" />
         </Grid>
 
-
-        <!--actions of selected server-->
-        <Grid Name="GridActionsList" Visibility="Hidden" Background="{DynamicResource PrimaryMidBrush}">
+        <!-- Actions of selected server -->
+        <Grid Name="GridActionsList" Visibility="Hidden" Background="{DynamicResource FlyoutBackground}">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"></RowDefinition>
-                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-            <Grid Width="{x:Static view:LauncherWindowViewModel.LAUNCHER_LIST_AREA_WIDTH}" 
+
+            <Grid Width="{x:Static view:LauncherWindowViewModel.LAUNCHER_LIST_AREA_WIDTH}"
                   Height="{x:Static view:LauncherWindowViewModel.LAUNCHER_GRID_KEYWORD_HEIGHT}">
-                <Grid VerticalAlignment="Center">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="40"></ColumnDefinition>
-                        <ColumnDefinition Width="30"></ColumnDefinition>
-                        <ColumnDefinition Width="5"></ColumnDefinition>
-                        <ColumnDefinition Width="*"></ColumnDefinition>
-                    </Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-                    <Grid Grid.Row="0" Grid.Column="0" Background="{DynamicResource PrimaryMidBrush}" MouseDown="ButtonActionBack_OnMouseDown">
-                        <Path Margin="2" Fill="{DynamicResource PrimaryLightBrush}" Height="25" Data="F1 M 16.591797 2.431641 L 9.023438 10 L 16.591797 17.568359 L 14.238281 19.931641 L 4.306641 10 L 14.238281 0.068359 L 16.591797 2.431641 Z " Stretch="Uniform"></Path>
-                    </Grid>
+                <!-- Back button -->
+                <Border Grid.Column="0"
+                        Width="32"
+                        Height="32"
+                        Margin="8,0,6,0"
+                        CornerRadius="4"
+                        VerticalAlignment="Center"
+                        MouseDown="ButtonActionBack_OnMouseDown">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="Transparent" />
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
+                               FontSize="13"
+                               Text="&#xE72B;"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center" />
+                </Border>
 
-                    <Grid Grid.Row="0" Grid.Column="1">
-                        <Image RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding SelectedItem.Server.IconImg}" Width="{Binding Path=Width, RelativeSource={RelativeSource FindAncestor,AncestorType=Grid}}"></Image>
-                    </Grid>
+                <Image Grid.Column="1"
+                       Width="24"
+                       Height="24"
+                       Margin="0,0,10,0"
+                       VerticalAlignment="Center"
+                       RenderOptions.BitmapScalingMode="HighQuality"
+                       Source="{Binding SelectedItem.Server.IconImg}" />
 
-                    <Grid Grid.Column="3">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"></ColumnDefinition>
-                            <ColumnDefinition Width="Auto"></ColumnDefinition>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"></RowDefinition>
-                            <RowDefinition Height="Auto"></RowDefinition>
-                        </Grid.RowDefinitions>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource TextBlockBase}"
+                               TextTrimming="CharacterEllipsis"
+                               FontSize="13.5"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                               Text="{Binding SelectedItem.Server.DisplayName}" />
+                    <TextBlock Style="{StaticResource TextBlockBase}"
+                               TextTrimming="CharacterEllipsis"
+                               FontSize="11.5"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Text="{Binding SelectedItem.Server.SubTitle}" />
+                </StackPanel>
 
-                        <Grid Grid.Row="0" Grid.Column="0">
-                            <TextBlock Style="{StaticResource TextBlockBase}"
-                                       TextTrimming="CharacterEllipsis"
-                                       FontSize="{DynamicResource GlobalFontSizeTitle}" Foreground="{DynamicResource PrimaryTextBrush}"
-                                       VerticalAlignment="Center"
-                                       Text="{Binding SelectedItem.Server.DisplayName}"></TextBlock>
-                        </Grid>
+                <Border Grid.Column="3"
+                        Style="{StaticResource FluentBadgeBorderStyle}"
+                        Margin="8,0,12,0"
+                        Padding="6,1"
+                        VerticalAlignment="Center">
+                    <TextBlock Text="{Binding SelectedItem.Server.ProtocolDisplayName}"
+                               Style="{StaticResource TextBlocProtocolNameStyle}" />
+                </Border>
 
-                        <Grid Grid.Row="1" Grid.Column="0" Opacity="0.6">
-                            <TextBlock Style="{StaticResource TextBlockBase}"
-                                       TextTrimming="CharacterEllipsis"
-                                       FontSize="{DynamicResource GlobalFontSizeBody}" Foreground="{DynamicResource PrimaryTextBrush}"
-                                       VerticalAlignment="Top"
-                                       Text="{Binding SelectedItem.Server.SubTitle}"></TextBlock>
-                        </Grid>
-
-                        <TextBlock Style="{StaticResource TextBlockBase}"
-                                   Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
-                                   Text="{Binding SelectedItem.Server.ProtocolDisplayName}"
-                                   FontSize="{DynamicResource GlobalFontSizeTitle}" FontWeight="Bold"
-                                   Foreground="{DynamicResource PrimaryMidBrush}"
-                                   Opacity="0.4"
-                                   HorizontalAlignment="Right"
-                                   Margin="10 0"
-                                   VerticalAlignment="Center"></TextBlock>
-                        <TextBlock Style="{StaticResource TextBlockBase}"
-                                   Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
-                                   Text="{Binding SelectedItem.Server.ProtocolDisplayName}"
-                                   FontSize="{DynamicResource GlobalFontSizeTitle}" FontWeight="Bold"
-                                   Foreground="{DynamicResource PrimaryTextBrush}"
-                                   Opacity="0.2"
-                                   HorizontalAlignment="Right"
-                                   Margin="10 0"
-                                   VerticalAlignment="Center"></TextBlock>
-                    </Grid>
-                </Grid>
+                <Border Grid.Column="0" Grid.ColumnSpan="4"
+                        VerticalAlignment="Bottom"
+                        Height="1"
+                        Background="{DynamicResource DividerStrokeColorDefaultBrush}"
+                        IsHitTestVisible="False" />
             </Grid>
 
             <ListBox x:Name="ListBoxActions"
@@ -359,9 +412,7 @@
                      Style="{StaticResource SearchBoxActionList}"
                      BorderThickness="0"
                      SelectedIndex="{Binding SelectedActionIndex}"
-                     ItemsSource="{Binding Actions}">
-            </ListBox>
+                     ItemsSource="{Binding Actions}" />
         </Grid>
-
     </Grid>
 </UserControl>

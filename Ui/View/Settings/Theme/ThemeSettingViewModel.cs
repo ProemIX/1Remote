@@ -1,11 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Controls;
+using System.Windows;
 using System.Windows.Media;
 using _1RM.Service;
 using Shawn.Utils;
@@ -22,265 +18,142 @@ namespace _1RM.View.Settings.Theme
         {
             _configurationService = configurationService;
             _themeService = themeService;
-            LoadSystemFonts();
+            LoadOptions();
         }
 
-
-
-        private void SetThemeByName(string name)
+        public class ThemeModeOption : NotifyPropertyChangedBase
         {
-            Debug.Assert(_themeService.Themes.ContainsKey(name));
-            var theme = _themeService.Themes[name];
-            _configurationService.Theme.PrimaryMidColor = theme.PrimaryMidColor;
-            _configurationService.Theme.PrimaryLightColor = theme.PrimaryLightColor;
-            _configurationService.Theme.PrimaryDarkColor = theme.PrimaryDarkColor;
-            _configurationService.Theme.PrimaryTextColor = theme.PrimaryTextColor;
-            _configurationService.Theme.AccentMidColor = theme.AccentMidColor;
-            _configurationService.Theme.AccentLightColor = theme.AccentLightColor;
-            _configurationService.Theme.AccentDarkColor = theme.AccentDarkColor;
-            _configurationService.Theme.AccentTextColor = theme.AccentTextColor;
-            _configurationService.Theme.BackgroundColor = theme.BackgroundColor;
-            _configurationService.Theme.BackgroundTextColor = theme.BackgroundTextColor;
+            public string Key { get; init; } = ThemeService.THEME_SYSTEM;
+            public string ResourceKey { get; init; } = "Theme_System";
+            public string Glyph { get; init; } = "\uE770";
+            public string DisplayName => Application.Current?.TryFindResource(ResourceKey) as string ?? Key;
+            public void Refresh() => RaisePropertyChanged(nameof(DisplayName));
+        }
 
-            RaisePropertyChanged(nameof(PrimaryMidColor));
-            RaisePropertyChanged(nameof(PrimaryLightColor));
-            RaisePropertyChanged(nameof(PrimaryDarkColor));
-            RaisePropertyChanged(nameof(PrimaryTextColor));
-            RaisePropertyChanged(nameof(AccentMidColor));
-            RaisePropertyChanged(nameof(AccentLightColor));
-            RaisePropertyChanged(nameof(AccentDarkColor));
-            RaisePropertyChanged(nameof(AccentTextColor));
-            RaisePropertyChanged(nameof(BackgroundColor));
-            RaisePropertyChanged(nameof(BackgroundTextColor));
+        public class FontFamilyOption : NotifyPropertyChangedBase
+        {
+            public string Value { get; init; } = string.Empty;
+            public string? ResourceKey { get; init; }
+            private string _fallbackName = string.Empty;
+            public string DisplayName
+            {
+                get => ResourceKey != null ? (Application.Current?.TryFindResource(ResourceKey) as string ?? _fallbackName) : _fallbackName;
+                init => _fallbackName = value;
+            }
+            public void Refresh() => RaisePropertyChanged(nameof(DisplayName));
+        }
 
-            _themeService.ApplyTheme(_configurationService.Theme);
+        public class FontSizeOption
+        {
+            public string Name { get; set; } = string.Empty;
+            public int Size { get; set; }
+        }
+
+        public List<ThemeModeOption> ThemeOptions { get; private set; } = new();
+        public List<string> ThemeList => _themeService.Themes.Keys.ToList();
+        public List<FontSizeOption> FontSizeOptions { get; private set; } = new();
+        public List<FontFamilyOption> FontFamilyOptions { get; private set; } = new();
+        public List<string> FontFamilies => FontFamilyOptions.Select(x => x.Value).ToList();
+
+        private void LoadOptions()
+        {
+            ThemeOptions = new List<ThemeModeOption>
+            {
+                new() { Key = ThemeService.THEME_SYSTEM, ResourceKey = "Theme_System", Glyph = "\uE770" },
+                new() { Key = ThemeService.THEME_LIGHT, ResourceKey = "Theme_Light", Glyph = "\uE706" },
+                new() { Key = ThemeService.THEME_DARK, ResourceKey = "Theme_Dark", Glyph = "\uE708" },
+            };
+            RaisePropertyChanged(nameof(ThemeOptions));
+
+            var fonts = new List<FontFamilyOption>
+            {
+                new() { Value = string.Empty, ResourceKey = "Font_SystemDefault", DisplayName = "System default (Segoe UI Variable)" }
+            };
+            fonts.AddRange(Fonts.SystemFontFamilies
+                .OrderBy(f => f.Source, StringComparer.CurrentCultureIgnoreCase)
+                .Select(f => new FontFamilyOption { Value = f.Source, DisplayName = f.Source }));
+            FontFamilyOptions = fonts;
+            RaisePropertyChanged(nameof(FontFamilyOptions));
+            RaisePropertyChanged(nameof(FontFamilies));
+
+            FontSizeOptions = new List<FontSizeOption>
+            {
+                new() { Name = "11 px", Size = 11 },
+                new() { Name = "12 px", Size = 12 },
+                new() { Name = "13 px (Default)", Size = 13 },
+                new() { Name = "14 px", Size = 14 },
+                new() { Name = "16 px", Size = 16 },
+                new() { Name = "18 px", Size = 18 },
+                new() { Name = "20 px", Size = 20 },
+            };
+            RaisePropertyChanged(nameof(FontSizeOptions));
         }
 
         public string ThemeName
         {
-            get => _configurationService.Theme.ThemeName;
+            get => ThemeService.NormalizeThemeName(_configurationService.Theme.ThemeName);
             set
             {
-                Debug.Assert(_themeService.Themes.ContainsKey(value));
-                if (SetAndNotifyIfChanged(ref _configurationService.Theme.ThemeName, value))
+                var normalized = ThemeService.NormalizeThemeName(value);
+                if (SetAndNotifyIfChanged(ref _configurationService.Theme.ThemeName, normalized))
                 {
-                    SetThemeByName(value);
+                    _themeService.ApplyTheme(_configurationService.Theme);
                     _configurationService.Save();
                 }
             }
         }
 
-        public List<string> ThemeList => _themeService.Themes.Select(x => x.Key).ToList();
-
-
-        public string PrimaryMidColor
-        {
-            get => _configurationService.Theme.PrimaryMidColor;
-            set
-            {
-                try
-                {
-                    if (SetAndNotifyIfChanged(ref _configurationService.Theme.PrimaryMidColor, value))
-                    {
-                        var color = ColorAndBrushHelper.HexColorToMediaColor(value);
-                        _configurationService.Theme.PrimaryLightColor = System.Drawing.ColorTranslator.ToHtml(System.Drawing.Color.FromArgb(Math.Min(color.R + 50, 255), Math.Min(color.G + 45, 255), Math.Min(color.B + 40, 255)));
-                        _configurationService.Theme.PrimaryDarkColor = System.Drawing.ColorTranslator.ToHtml(System.Drawing.Color.FromArgb((int)(color.R * 0.8), (int)(color.G * 0.8), (int)(color.B * 0.8)));
-                        RaisePropertyChanged(nameof(PrimaryLightColor));
-                        RaisePropertyChanged(nameof(PrimaryDarkColor));
-                        _themeService.ApplyTheme(_configurationService.Theme);
-                    }
-                }
-                catch (Exception e)
-                {
-                    SimpleLogHelper.Debug(e);
-                }
-            }
-        }
-        public string PrimaryLightColor
-        {
-            get => _configurationService.Theme.PrimaryLightColor;
-            set
-            {
-                SetAndNotifyIfChanged(ref _configurationService.Theme.PrimaryLightColor, value);
-                _themeService.ApplyTheme(_configurationService.Theme);
-            }
-        }
-
-        public string PrimaryDarkColor
-        {
-            get => _configurationService.Theme.PrimaryDarkColor;
-            set
-            {
-                SetAndNotifyIfChanged(ref _configurationService.Theme.PrimaryDarkColor, value);
-                _themeService.ApplyTheme(_configurationService.Theme);
-            }
-        }
-
-        public string PrimaryTextColor
-        {
-            get => _configurationService.Theme.PrimaryTextColor;
-            set
-            {
-                SetAndNotifyIfChanged(ref _configurationService.Theme.PrimaryTextColor, value);
-                _themeService.ApplyTheme(_configurationService.Theme);
-            }
-        }
-
-        public string AccentMidColor
-        {
-            get => _configurationService.Theme.AccentMidColor;
-            set
-            {
-                try
-                {
-                    if (SetAndNotifyIfChanged(ref _configurationService.Theme.AccentMidColor, value))
-                    {
-                        var color = ColorAndBrushHelper.HexColorToMediaColor(value);
-                        _configurationService.Theme.AccentLightColor = System.Drawing.ColorTranslator.ToHtml(System.Drawing.Color.FromArgb(Math.Min(color.R + 50, 255), Math.Min(color.G + 45, 255), Math.Min(color.B + 40, 255)));
-                        _configurationService.Theme.AccentDarkColor = System.Drawing.ColorTranslator.ToHtml(System.Drawing.Color.FromArgb((int)(color.R * 0.8), (int)(color.G * 0.8), (int)(color.B * 0.8)));
-                        RaisePropertyChanged(nameof(AccentLightColor));
-                        RaisePropertyChanged(nameof(AccentDarkColor));
-                        _themeService.ApplyTheme(_configurationService.Theme);
-                    }
-                }
-                catch (Exception e)
-                {
-                    SimpleLogHelper.Debug(e);
-                }
-            }
-        }
-        public string AccentLightColor
-        {
-            get => _configurationService.Theme.AccentLightColor;
-            set
-            {
-                SetAndNotifyIfChanged(ref _configurationService.Theme.AccentLightColor, value);
-                _themeService.ApplyTheme(_configurationService.Theme);
-            }
-        }
-
-        public string AccentDarkColor
-        {
-            get => _configurationService.Theme.AccentDarkColor;
-            set
-            {
-                SetAndNotifyIfChanged(ref _configurationService.Theme.AccentDarkColor, value);
-                _themeService.ApplyTheme(_configurationService.Theme);
-            }
-        }
-
-        public string AccentTextColor
-        {
-            get => _configurationService.Theme.AccentTextColor;
-            set
-            {
-                SetAndNotifyIfChanged(ref _configurationService.Theme.AccentTextColor, value);
-                _themeService.ApplyTheme(_configurationService.Theme);
-            }
-        }
-
-        public string BackgroundColor
-        {
-            get => _configurationService.Theme.BackgroundColor;
-            set
-            {
-                SetAndNotifyIfChanged(ref _configurationService.Theme.BackgroundColor, value);
-                _themeService.ApplyTheme(_configurationService.Theme);
-            }
-        }
-
-        public string BackgroundTextColor
-        {
-            get => _configurationService.Theme.BackgroundTextColor;
-            set
-            {
-                SetAndNotifyIfChanged(ref _configurationService.Theme.BackgroundTextColor, value);
-                _themeService.ApplyTheme(_configurationService.Theme);
-            }
-        }
-
-
-
-
-        public class FontSizeOption
-        {
-            public string Name { get; set; }
-            public int Size { get; set; }
-        }
-
-        public List<FontSizeOption> FontSizeOptions { get; set; } = new List<FontSizeOption>();
-        public List<string> FontFamilies { get;  set; } = new();
-        private void LoadSystemFonts()
-        {
-            FontFamilies = Fonts.SystemFontFamilies.OrderBy(f => f.Source).Select(fontFamily => fontFamily.Source).ToList();
-            RaisePropertyChanged(nameof(FontFamilies));
-
-            FontSizeOptions = new List<FontSizeOption>
-            {
-                new FontSizeOption { Name = "S", Size = 10 },
-                new FontSizeOption { Name = "M", Size = 12 },
-                new FontSizeOption { Name = "L", Size = 14 },
-                new FontSizeOption { Name = "XL", Size = 16 },
-                new FontSizeOption { Name = "XXL", Size = 18 },
-                new FontSizeOption { Name = "XXXL", Size = 20 }
-            };
-            RaisePropertyChanged(nameof(FontSizeOptions));
-        }
-
         public string FontFamily
         {
-            get
-            {
-                var f = FontFamilies.FirstOrDefault(x => string.Equals(x, _configurationService.Theme.FontFamily, StringComparison.CurrentCultureIgnoreCase)) ??
-                       FontFamilies.FirstOrDefault(x => x.EndsWith("YaHei", StringComparison.OrdinalIgnoreCase)) ??
-                       FontFamilies.First();
-                return f;
-            }
+            get => ThemeService.IsSystemDefaultFont(_configurationService.Theme.FontFamily)
+                ? string.Empty
+                : _configurationService.Theme.FontFamily;
             set
             {
-                SetAndNotifyIfChanged(ref _configurationService.Theme.FontFamily, value);
-                _themeService.ApplyTheme(_configurationService.Theme);
+                var normalized = ThemeService.IsSystemDefaultFont(value) ? string.Empty : value;
+                if (SetAndNotifyIfChanged(ref _configurationService.Theme.FontFamily, normalized))
+                {
+                    _themeService.ApplyTheme(_configurationService.Theme);
+                    _configurationService.Save();
+                }
             }
         }
 
         public FontSizeOption FontSize
         {
-            get
-            {
-                return FontSizeOptions.FirstOrDefault(x => x.Size == _configurationService.Theme.FontSize) ??
-                       FontSizeOptions.First();
-            }
+            get => FontSizeOptions.FirstOrDefault(x => x.Size == _configurationService.Theme.FontSize)
+                   ?? FontSizeOptions.OrderBy(x => Math.Abs(x.Size - _configurationService.Theme.FontSize)).First();
             set
             {
-                var v = value.Size;
-                if (v < 10)
-                    v = 10;
-                if (v > 20)
-                    v = 20;
+                if (value == null) return;
+                var v = Math.Clamp(value.Size, 10, 20);
                 _configurationService.Theme.FontSize = v;
                 RaisePropertyChanged();
                 _themeService.ApplyTheme(_configurationService.Theme);
+                _configurationService.Save();
             }
         }
 
-
-        private RelayCommand? _cmdPrmThemeReset;
-        public RelayCommand CmdResetTheme
+        public void RefreshLocalizedLabels()
         {
-            get
+            foreach (var opt in ThemeOptions) opt.Refresh();
+            foreach (var f in FontFamilyOptions)
             {
-                return _cmdPrmThemeReset ??= new RelayCommand((o) =>
-                {
-                    SetThemeByName(ThemeName);
-                    _configurationService.Theme.FontSize = 12;
-                    _configurationService.Theme.FontFamily = FontFamilies.FirstOrDefault(x => x.EndsWith("YaHei", StringComparison.OrdinalIgnoreCase)) ?? FontFamilies.First();
-                    RaisePropertyChanged(nameof(FontSize));
-                    RaisePropertyChanged(nameof(FontFamily));
-
-                    _configurationService.Save();
-                    _themeService.ApplyTheme(_configurationService.Theme);
-                });
+                if (f.ResourceKey != null) f.Refresh();
             }
         }
+
+        private RelayCommand? _cmdResetTheme;
+        public RelayCommand CmdResetTheme => _cmdResetTheme ??= new RelayCommand(_ =>
+        {
+            _configurationService.Theme.ThemeName = ThemeService.THEME_SYSTEM;
+            _configurationService.Theme.FontFamily = string.Empty;
+            _configurationService.Theme.FontSize = ThemeService.DEFAULT_FONT_SIZE;
+            RaisePropertyChanged(nameof(ThemeName));
+            RaisePropertyChanged(nameof(FontFamily));
+            RaisePropertyChanged(nameof(FontSize));
+            _themeService.ApplyTheme(_configurationService.Theme);
+            _configurationService.Save();
+        });
     }
 }

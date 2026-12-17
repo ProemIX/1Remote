@@ -1,53 +1,114 @@
 ﻿<styles:WindowChromeBase x:Class="_1RM.View.Utils.BreakingChangeUpdateView"
-                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-                  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-                  xmlns:utils="clr-namespace:_1RM.View.Utils"
-                  xmlns:styles="clr-namespace:Shawn.Utils.WpfResources.Theme.Styles;assembly=Shawn.Utils.WpfResources"
-                  xmlns:s="https://github.com/canton7/Stylet"
-                  mc:Ignorable="d"
-                  d:DataContext="{d:DesignInstance utils:BreakingChangeUpdateViewModel}"
-                  ResizeMode="NoResize"
-                  WindowStyle="None"
-                  Background="Transparent"
-                  AllowsTransparency="True"
-                  ShowInTaskbar="False"
-                  Topmost="True"
-                  SizeToContent="WidthAndHeight">
+                         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                         xmlns:utils="clr-namespace:_1RM.View.Utils"
+                         xmlns:Rm="clr-namespace:_1RM"
+                         xmlns:styles="clr-namespace:Shawn.Utils.WpfResources.Theme.Styles;assembly=Shawn.Utils.WpfResources"
+                         mc:Ignorable="d"
+                         d:DataContext="{d:DesignInstance utils:BreakingChangeUpdateViewModel}"
+                         Style="{StaticResource WindowChromeBaseBaseStyle}"
+                         ResizeMode="NoResize"
+                         SizeToContent="Height"
+                         Background="Transparent"
+                         ShowInTaskbar="False"
+                         Topmost="True"
+                         Title="Breaking Change Alert!"
+                         Width="500">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="36"
+                      GlassFrameThickness="0"
+                      ResizeBorderThickness="0"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
     <Grid Background="Transparent">
-        <Grid Background="Transparent" Margin="15">
-            <Border Background="{DynamicResource PrimaryMidBrush}" BorderBrush="{DynamicResource DefaultBorderBrush}" BorderThickness="1"
-                    VerticalAlignment="Center" HorizontalAlignment="Center" Width="600" CornerRadius="15">
-                <Border.Effect>
-                    <DropShadowEffect BlurRadius="10" Opacity="0.8" ></DropShadowEffect>
-                </Border.Effect>
-                <StackPanel HorizontalAlignment="Center" Margin="40 30 40 0">
-                    <Grid HorizontalAlignment="Center" Margin="0 0 0 10">
-                        <Image Source="/Resources/Image/Logo/logo64.png" Width="32" HorizontalAlignment="Left"></Image>
-                    </Grid>
-                    <TextBlock FontSize="16" Foreground="Red" 
-                               FontWeight="Black" Margin="5"
-                               HorizontalAlignment="Center"
-                               TextWrapping="Wrap" Text="Breaking Change Alert!"></TextBlock>
-                    <TextBlock FontSize="16" FontWeight="Black" HorizontalAlignment="Center">
-                        <Hyperlink Name="HyperlinkUpdate" Command="{Binding AboutPageViewModel.CmdUpdate}" TextDecorations="{x:Null}">
-                            <Grid>
-                                <TextBlock Name="TbNewVersion" Margin="0" Text="{Binding AboutPageViewModel.NewVersion}" Foreground="{Binding ElementName=HyperlinkUpdate, Path=Foreground}" />
-                            </Grid>
-                        </Hyperlink>
-                    </TextBlock>
-                    <StackPanel Margin="10">
-                        <TextBlock FontSize="18" Opacity="0.7" TextWrapping="Wrap" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"
-                                       Text="We have some breaking changes in the next version, please pay attention to backup your data before update." />
-                    </StackPanel>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="36" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-
-                    <StackPanel Margin="0 15 " VerticalAlignment="Bottom">
-                        <Button Command="{Binding CmdClose}" Content="{DynamicResource Dismiss}" Style="{StaticResource ButtonPrimaryStyle}"></Button>
-                    </StackPanel>
-                </StackPanel>
-            </Border>
+        <!-- 36px Mica Title Bar -->
+        <Grid x:Name="WinTitleBar"
+              Grid.Row="0"
+              Background="Transparent">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,54,0">
+                <Image Source="/Resources/Image/Logo/logo32.png"
+                       Width="16" Height="16"
+                       Margin="0,0,8,0"
+                       VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static Rm:Assert.APP_DISPLAY_NAME}"
+                           Style="{StaticResource FluentBodyTextStyle}"
+                           FontSize="12"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+            <Button Style="{StaticResource FluentCloseCaptionButtonStyle}"
+                    HorizontalAlignment="Right"
+                    Command="{Binding CmdClose}"
+                    ToolTip="{DynamicResource Close}"
+                    Content="&#xE8BB;" />
         </Grid>
+
+        <!-- Caution Notice Content -->
+        <Border Grid.Row="1"
+                Background="{DynamicResource ContentDialogTopOverlay}"
+                Padding="24,10,24,20">
+            <StackPanel>
+                <Border Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
+                        BorderBrush="{DynamicResource SystemFillColorCautionBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="14,12"
+                        Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0"
+                                   Text="&#xE7BA;"
+                                   FontFamily="{DynamicResource FluentIconFontFamily}"
+                                   FontSize="20"
+                                   Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                   VerticalAlignment="Top"
+                                   Margin="0,2,12,0" />
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Breaking Change Alert!"
+                                       Style="{StaticResource FluentSubtitleTextStyle}"
+                                       Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock FontSize="13" FontWeight="SemiBold" Margin="0,4,0,0">
+                                <Hyperlink Name="HyperlinkUpdate"
+                                           Command="{Binding AboutPageViewModel.CmdUpdate}"
+                                           TextDecorations="{x:Null}">
+                                    <TextBlock Name="TbNewVersion"
+                                               Margin="0"
+                                               Text="{Binding AboutPageViewModel.NewVersion}"
+                                               Foreground="{Binding ElementName=HyperlinkUpdate, Path=Foreground}" />
+                                </Hyperlink>
+                            </TextBlock>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <TextBlock Style="{StaticResource FluentBodyTextStyle}"
+                           FontSize="13.5"
+                           LineHeight="20"
+                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                           TextWrapping="Wrap"
+                           Text="We have some breaking changes in the next version, please pay attention to backup your data before update." />
+            </StackPanel>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Style="{StaticResource FluentDialogFooterBorderStyle}">
+            <Button HorizontalAlignment="Right"
+                    MinWidth="96"
+                    Command="{Binding CmdClose}"
+                    Content="{DynamicResource Dismiss}"
+                    Style="{StaticResource ButtonAccentStyle}" />
+        </Border>
     </Grid>
 </styles:WindowChromeBase>

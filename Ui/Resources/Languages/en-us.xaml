@@ -333,4 +333,21 @@
     <s:String x:Key="ListViewMode_Card">Card</s:String>
     <s:String x:Key="ListViewMode_Tree">Tree</s:String>
     <s:String x:Key="Do not check for new version">Do not check for new version</s:String>
+    <s:String x:Key="Theme_System">Use system setting</s:String>
+    <s:String x:Key="Theme_Light">Light</s:String>
+    <s:String x:Key="Theme_Dark">Dark</s:String>
+    <s:String x:Key="Theme_AppMode">App mode</s:String>
+    <s:String x:Key="Theme_AppMode_Desc">Choose whether 1Remote follows your Windows appearance or stays light or dark.</s:String>
+    <s:String x:Key="Theme_Accent_Title">Accent color</s:String>
+    <s:String x:Key="Theme_Accent_Desc">Automatically synced with your Windows accent color and high-contrast settings.</s:String>
+    <s:String x:Key="Theme_Accent_Synced">Follows Windows</s:String>
+    <s:String x:Key="Theme_FontFamily">Font family</s:String>
+    <s:String x:Key="Theme_FontFamily_Desc">Uses Segoe UI Variable and Microsoft YaHei UI by default for native Windows 11 typography.</s:String>
+    <s:String x:Key="Theme_FontSize">Font size</s:String>
+    <s:String x:Key="Theme_FontSize_Desc">Adjust the base text size across menus, lists, and settings.</s:String>
+    <s:String x:Key="Theme_Reset_Title">Reset appearance</s:String>
+    <s:String x:Key="Theme_Reset_Desc">Restore default system theme mode, font family, and text size.</s:String>
+    <s:String x:Key="Font_SystemDefault">System default (Segoe UI Variable)</s:String>
+    <s:String x:Key="Typography">Typography</s:String>
+    <s:String x:Key="Connection">Connection</s:String>
 </ResourceDictionary>

@@ -4,54 +4,71 @@
 
     <!-- Document styles -->
     <Style TargetType="{x:Type FlowDocument}" x:Key="{x:Static wpf:Styles.DocumentStyleKey}">
-        <Setter Property="FontFamily" Value="Consolas, Lucida Sans Typewriter, Courier New" />
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource GlobalFontSizeBody}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
         <Setter Property="TextAlignment" Value="Left" />
     </Style>
     <Style TargetType="{x:Type List}">
-        <Setter Property="Margin" Value="40,0,0,0" />
+        <Setter Property="Margin" Value="24,4,0,4" />
         <Setter Property="Padding" Value="0,0,0,0" />
     </Style>
     <Style TargetType="{x:Type Paragraph}" x:Key="{x:Static wpf:Styles.CodeBlockStyleKey}">
-        <Setter Property="Background" Value="{DynamicResource PrimaryDarkBrush}" />
-        <Setter Property="FontFamily" Value="Consolas, Lucida Sans Typewriter, Courier New" />
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorSecondaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalMonoFontFamily}" />
+        <Setter Property="Padding" Value="10,8" />
     </Style>
     <Style TargetType="{x:Type Run}" x:Key="{x:Static wpf:Styles.CodeStyleKey}">
-        <Setter Property="Background" Value="{DynamicResource PrimaryDarkBrush}" />
-        <Setter Property="FontFamily" Value="Consolas, Lucida Sans Typewriter, Courier New" />
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorSecondaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalMonoFontFamily}" />
     </Style>
     <Style TargetType="{x:Type Paragraph}" x:Key="{x:Static wpf:Styles.Heading1StyleKey}">
-        <Setter Property="FontSize" Value="26" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalDisplayFontFamily}" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,8,0,4" />
     </Style>
     <Style TargetType="{x:Type Paragraph}" x:Key="{x:Static wpf:Styles.Heading2StyleKey}">
-        <Setter Property="FontSize" Value="20" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalDisplayFontFamily}" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,8,0,4" />
     </Style>
     <Style TargetType="{x:Type Paragraph}" x:Key="{x:Static wpf:Styles.Heading3StyleKey}">
-        <Setter Property="FontSize" Value="18" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,6,0,2" />
     </Style>
     <Style TargetType="{x:Type Paragraph}" x:Key="{x:Static wpf:Styles.Heading4StyleKey}">
-        <Setter Property="FontSize" Value="18" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="FontWeight" Value="Light" />
-        <Setter Property="TextDecorations" Value="Underline" />
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,4,0,2" />
     </Style>
     <Style TargetType="{x:Type Table}" x:Key="{x:Static wpf:Styles.TableStyleKey}">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryLightBrush}"/>
-        <Setter Property="BorderThickness" Value="0,0,1,1"/>
-        <Setter Property="CellSpacing" Value="0"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,1,1" />
+        <Setter Property="CellSpacing" Value="0" />
     </Style>
     <Style TargetType="{x:Type TableCell}" x:Key="{x:Static wpf:Styles.TableCellStyleKey}">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryLightBrush}"/>
-        <Setter Property="BorderThickness" Value="1,1,0,0"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="1,1,0,0" />
+        <Setter Property="Padding" Value="6,4" />
     </Style>
     <Style TargetType="{x:Type Line}" x:Key="{x:Static wpf:Styles.ThematicBreakStyleKey}">
         <Setter Property="Stretch" Value="Fill" />
-        <Setter Property="Stroke" Value="{DynamicResource PrimaryLightBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
+    </Style>
+    <Style TargetType="{x:Type Hyperlink}" x:Key="{x:Static wpf:Styles.HyperlinkStyleKey}" BasedOn="{StaticResource DefaultHyperlinkStyle}">
+        <Setter Property="Foreground" Value="{DynamicResource HyperlinkButtonForeground}" />
+        <Setter Property="Cursor" Value="Hand" />
     </Style>
 
 </ResourceDictionary>

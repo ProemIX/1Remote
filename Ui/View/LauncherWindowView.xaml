@@ -10,6 +10,7 @@
                          WindowStartupLocation="CenterScreen"
                          ResizeMode="NoResize"
                          WindowStyle="None"
+                         AllowsTransparency="True"
                          SizeToContent="WidthAndHeight"
                          ShowInTaskbar="False"
                          Background="Transparent"
@@ -18,67 +19,62 @@
                          MinHeight="100"
                          d:DataContext="{d:DesignInstance view:LauncherWindowViewModel}"
                          Title="Launcher">
-    <WindowChrome.WindowChrome>
-        <WindowChrome GlassFrameThickness="-1" />
-    </WindowChrome.WindowChrome>
     <Window.Resources>
         <Style TargetType="FlowDocument">
-            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
         </Style>
     </Window.Resources>
 
-    <Grid>
+    <Grid Background="Transparent">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"></ColumnDefinition>
-            <ColumnDefinition Width="Auto"></ColumnDefinition>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
 
-
-        <Border Name="BorderMainContent" Padding="10 40">
+        <Border Name="BorderMainContent" Padding="32,36,8,36">
             <StackPanel MinHeight="{x:Static view:LauncherWindowViewModel.LAUNCHER_GRID_KEYWORD_HEIGHT}">
-                <Border CornerRadius="{x:Static view:LauncherWindowViewModel.LauncherOutlineCornerRadiusObj}" Background="{DynamicResource PrimaryMidBrush}">
-                    <Border.Effect>
-                        <DropShadowEffect BlurRadius="10" />
-                    </Border.Effect>
-
-                    <Grid Clip="{Binding GridMainClip}" 
-                          Width="{x:Static view:LauncherWindowViewModel.LAUNCHER_LIST_AREA_WIDTH}" 
+                <Border CornerRadius="{x:Static view:LauncherWindowViewModel.LauncherOutlineCornerRadiusObj}"
+                        Background="{DynamicResource FlyoutBackground}"
+                        BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}"
+                        BorderThickness="1"
+                        Effect="{StaticResource EffectShadow4}"
+                        SnapsToDevicePixels="True">
+                    <Grid Clip="{Binding GridMainClip}"
+                          Width="{x:Static view:LauncherWindowViewModel.LAUNCHER_LIST_AREA_WIDTH}"
                           Height="{Binding GridMainHeight}">
-                        <ContentControl Name="ServerSelectionsView" 
+                        <ContentControl Name="ServerSelectionsView"
                                         IsTabStop="False"
                                         Visibility="{Binding ServerSelectionsViewVisibility}"
                                         s:View.Model="{Binding ServerSelectionsViewModel}"
-                                        PreviewMouseMove="WinTitleBar_OnPreviewMouseMove"></ContentControl>
+                                        PreviewMouseMove="WinTitleBar_OnPreviewMouseMove" />
 
                         <ContentControl s:View.Model="{Binding QuickConnectionViewModel}"
                                         IsTabStop="False"
                                         PreviewMouseMove="WinTitleBar_OnPreviewMouseMove"
-                                        Visibility="{Binding ElementName=ServerSelectionsView, Path=Visibility, Converter={StaticResource ConverterEqual2Collapsed}, ConverterParameter={x:Static Visibility.Visible}}">
-                        </ContentControl>
+                                        Visibility="{Binding ElementName=ServerSelectionsView, Path=Visibility, Converter={StaticResource ConverterEqual2Collapsed}, ConverterParameter={x:Static Visibility.Visible}}" />
                     </Grid>
                 </Border>
             </StackPanel>
         </Border>
 
-        <!--Note 显示备注-->
-        <Border Name="NoteField" Grid.Column="1" Padding="10 40" 
-                Visibility="{Binding  ServerSelectionsViewModel.GridNoteVisibility}">
+        <!-- Note panel -->
+        <Border Name="NoteField" Grid.Column="1" Padding="8,36,32,36"
+                Visibility="{Binding ServerSelectionsViewModel.GridNoteVisibility}">
             <Border.Style>
                 <Style TargetType="Border">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding ElementName=ServerSelectionsView, Path=Visibility}" Value="Collapsed">
-                            <Setter Property="Visibility" Value="Collapsed"></Setter>
+                            <Setter Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
             </Border.Style>
-            <noteDisplay:NoteDisplayAndEditor Width="{Binding NoteWidth}" 
-                                              Height="{Binding GridNoteHeight}" 
+            <noteDisplay:NoteDisplayAndEditor Width="{Binding NoteWidth}"
+                                              Height="{Binding GridNoteHeight}"
                                               Server="{Binding ServerSelectionsViewModel.SelectedItem.Server, Mode=OneWay}"
                                               EditEnable="True"
                                               CloseButtonVisibility="Visible"
-                                              CommandOnCloseRequest="{Binding ServerSelectionsViewModel.CmdHideNoteField, Mode=OneWay}"
-            ></noteDisplay:NoteDisplayAndEditor>
+                                              CommandOnCloseRequest="{Binding ServerSelectionsViewModel.CmdHideNoteField, Mode=OneWay}" />
         </Border>
     </Grid>
 </styles:WindowChromeBase>

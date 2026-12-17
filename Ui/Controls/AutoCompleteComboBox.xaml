@@ -1,27 +1,178 @@
 ﻿<UserControl x:Class="_1RM.Controls.AutoCompleteComboBox"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:controls="clr-namespace:_1RM.Controls"
-             mc:Ignorable="d" 
+             xmlns:attachProperty="clr-namespace:Shawn.Utils.WpfResources.Theme.AttachProperty;assembly=Shawn.Utils.WpfResources"
+             mc:Ignorable="d"
              Name="UserControl"
              d:DataContext="{d:DesignInstance controls:AutoCompleteComboBox}"
              Validation.ErrorTemplate="{StaticResource ErrorTemplate}"
-             d:DesignHeight="30" d:DesignWidth="80">
+             d:DesignHeight="32" d:DesignWidth="160">
     <UserControl.Resources>
-        <Style TargetType="controls:ComboboxWithKeyInvoke" BasedOn="{StaticResource ComboBoxAccentStyle}"></Style>
+        <Style TargetType="controls:ComboboxWithKeyInvoke" BasedOn="{StaticResource ComboBoxAccentStyle}">
+            <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextControlForeground}" />
+            <Setter Property="Background" Value="{DynamicResource TextControlBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="{DynamicResource DefaultInputPadding}" />
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItemAccentStyle}" />
+            <Setter Property="attachProperty:VisionElement.BorderCornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="controls:ComboboxWithKeyInvoke">
+                        <Grid SnapsToDevicePixels="True">
+                            <Border x:Name="BorderElement"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{Binding Path=(attachProperty:VisionElement.BorderCornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                                    SnapsToDevicePixels="True" />
+                            <Border x:Name="FocusBottomBorder"
+                                    BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
+                                    BorderThickness="0,0,0,2"
+                                    CornerRadius="{Binding Path=(attachProperty:VisionElement.BorderCornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                                    Visibility="Collapsed"
+                                    IsHitTestVisible="False"
+                                    SnapsToDevicePixels="True" />
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock x:Name="PART_Placeholder"
+                                           Grid.Column="0"
+                                           Text="{TemplateBinding Tag}"
+                                           FontFamily="{TemplateBinding FontFamily}"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           Foreground="{DynamicResource TextControlPlaceholderForeground}"
+                                           Margin="{TemplateBinding Padding}"
+                                           Padding="2,0,0,0"
+                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                           TextTrimming="CharacterEllipsis"
+                                           IsHitTestVisible="False"
+                                           Visibility="Collapsed" />
+
+                                <TextBox x:Name="PART_EditableTextBox"
+                                         Grid.Column="0"
+                                         Style="{x:Null}"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Padding="{TemplateBinding Padding}"
+                                         FontFamily="{TemplateBinding FontFamily}"
+                                         FontSize="{TemplateBinding FontSize}"
+                                         Foreground="{TemplateBinding Foreground}"
+                                         CaretBrush="{DynamicResource TextControlForeground}"
+                                         SelectionBrush="{DynamicResource TextControlSelectionHighlightColor}"
+                                         VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                         HorizontalContentAlignment="Left"
+                                         Focusable="True"
+                                         IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" />
+
+                                <ToggleButton x:Name="ToggleButton"
+                                              Grid.Column="1"
+                                              Width="28" Height="28"
+                                              Margin="0,0,2,0"
+                                              VerticalAlignment="Center"
+                                              Focusable="False"
+                                              ClickMode="Press"
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border x:Name="ChevronBg" Background="Transparent" CornerRadius="4" SnapsToDevicePixels="True">
+                                                <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
+                                                           FontSize="10"
+                                                           Text="&#xE70D;"
+                                                           Foreground="{DynamicResource TextControlButtonForeground}"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="ChevronBg" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="ChevronBg" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                            </Grid>
+
+                            <Popup x:Name="PART_Popup"
+                                   AllowsTransparency="True"
+                                   Placement="Bottom"
+                                   PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   PopupAnimation="Slide"
+                                   Focusable="False">
+                                <Grid Margin="8,4,8,12" SnapsToDevicePixels="True">
+                                    <Border Style="{StaticResource FluentFlyoutBorderStyle}"
+                                            MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                            MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                        <ScrollViewer x:Name="DropDownScrollViewer"
+                                                      SnapsToDevicePixels="True"
+                                                      HorizontalScrollBarVisibility="Auto"
+                                                      VerticalScrollBarVisibility="Auto">
+                                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"
+                                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Text, ElementName=PART_EditableTextBox}" Value="">
+                                <Setter TargetName="PART_Placeholder" Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                            <Trigger Property="Tag" Value="{x:Null}">
+                                <Setter TargetName="PART_Placeholder" Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                            <Trigger Property="Tag" Value="">
+                                <Setter TargetName="PART_Placeholder" Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True" />
+                                    <Condition Property="IsKeyboardFocusWithin" Value="False" />
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="BorderElement" Property="Background" Value="{DynamicResource TextControlBackgroundPointerOver}" />
+                                <Setter TargetName="BorderElement" Property="BorderBrush" Value="{DynamicResource TextControlBorderBrushPointerOver}" />
+                            </MultiTrigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="BorderElement" Property="Background" Value="{DynamicResource TextControlBackgroundFocused}" />
+                                <Setter TargetName="BorderElement" Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                                <Setter TargetName="FocusBottomBorder" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="BorderElement" Property="Background" Value="{DynamicResource TextControlBackgroundDisabled}" />
+                                <Setter TargetName="BorderElement" Property="BorderBrush" Value="{DynamicResource TextControlBorderBrushDisabled}" />
+                                <Setter Property="Foreground" Value="{DynamicResource TextControlForegroundDisabled}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </UserControl.Resources>
     <Grid Name="Grid">
         <controls:ComboboxWithKeyInvoke x:Name="CbContent"
-                                        Width="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType= controls:AutoCompleteComboBox}, Path=Width}"
-                                        Tag="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType= controls:AutoCompleteComboBox}, Path=Tag}"
+                                        Width="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=controls:AutoCompleteComboBox}, Path=Width}"
+                                        Tag="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=controls:AutoCompleteComboBox}, Path=Tag}"
                                         FontSize="{Binding ElementName=UserControl, Path=FontSize, Mode=OneWay}"
                                         Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"
-                                        IsEditable="True" 
-                                        ItemsSource="{Binding Selections4Show}" 
+                                        IsEditable="True"
+                                        ItemsSource="{Binding Selections4Show}"
                                         IsDropDownOpen="False"
-                                        IsTextSearchEnabled="False">
-        </controls:ComboboxWithKeyInvoke>
+                                        IsTextSearchEnabled="False" />
     </Grid>
 </UserControl>

@@ -6,163 +6,204 @@
                    xmlns:guidance="clr-namespace:_1RM.View.Guidance"
                    xmlns:controls="clr-namespace:Shawn.Utils.Wpf.Controls;assembly=Shawn.Utils.Wpf"
                    xmlns:styles="clr-namespace:Shawn.Utils.WpfResources.Theme.Styles;assembly=Shawn.Utils.WpfResources"
+                   xmlns:fluent="clr-namespace:_1RM.Utils.Fluent"
                    xmlns:_1rm="clr-namespace:_1RM"
                    WindowStartupLocation="CenterScreen"
                    ResizeMode="NoResize"
-                   WindowStyle="None"
-                   AllowsTransparency="True"
                    Background="Transparent"
+                   FontFamily="{DynamicResource GlobalFontFamily}"
+                   FontSize="{DynamicResource GlobalFontSizeBody}"
+                   Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                    Topmost="True"
+                   fluent:FluentWindowHelper.IsEnabled="True"
+                   fluent:FluentWindowHelper.BackdropType="Mica"
+                   fluent:FluentWindowHelper.CornerPreference="Round"
                    mc:Ignorable="d"
                    d:DataContext="{d:DesignInstance guidance:GuidanceWindow}"
-                   Title="{x:Static _1rm:Assert.APP_DISPLAY_NAME}" Height="600" Width="800">
-    <styles:WindowBase.Style>
-        <Style TargetType="styles:WindowBase">
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="styles:WindowBase">
-                        <Border Padding="40" Background="Transparent">
-                            <Border CornerRadius="16" Background="{DynamicResource PrimaryMidBrush}">
-                                <Border.Effect>
-                                    <DropShadowEffect BlurRadius="30" />
-                                </Border.Effect>
-                                <ContentPresenter ClipToBounds="True" />
-                            </Border>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-    </styles:WindowBase.Style>
+                   Title="{x:Static _1rm:Assert.APP_DISPLAY_NAME}" Height="600" Width="820">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0"
+                      GlassFrameThickness="0"
+                      ResizeBorderThickness="0"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
 
-    <Grid Margin="16" Name="WinGrid" Background="{DynamicResource PrimaryMidBrush}">
+    <Grid Name="WinGrid" Background="Transparent">
         <Grid.RowDefinitions>
+            <RowDefinition Height="36" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
+        <!-- Win11 Title Bar -->
+        <Grid Grid.Row="0" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
 
-        <Grid>
-            <guidance:Intro x:Name="Grid1"></guidance:Intro>
+            <Image Grid.Column="0"
+                   Source="/Resources/Image/Logo/logo32.png"
+                   Width="16"
+                   Height="16"
+                   Margin="14,0,8,0"
+                   VerticalAlignment="Center"
+                   RenderOptions.BitmapScalingMode="HighQuality" />
 
-            <guidance:Settings x:Name="Grid2" DataContext="{Binding}" VerticalAlignment="Center"></guidance:Settings>
+            <TextBlock Grid.Column="1"
+                       Text="{x:Static _1rm:Assert.APP_DISPLAY_NAME}"
+                       FontSize="12"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+            <Button Grid.Column="2"
+                    Style="{StaticResource FluentCloseCaptionButtonStyle}"
+                    Content="&#xE8BB;"
+                    Click="ButtonExit_OnClick"
+                    ToolTip="{DynamicResource Close}" />
         </Grid>
 
-        <Grid Grid.Row="1" VerticalAlignment="Bottom" Height="30" Width="400">
+        <!-- OOBE Content Surface -->
+        <Border Grid.Row="1"
+                Background="{DynamicResource LayerFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="0,1,0,0"
+                ClipToBounds="True">
+            <Grid>
+                <guidance:Intro x:Name="Grid1" />
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Border CornerRadius="5" BorderBrush="Gray" BorderThickness="1"  Width="10" Height="10" Margin="5">
-                    <Border.Style>
-                        <Style TargetType="Border">
-                            <Setter Property="Background" Value="{DynamicResource PrimaryMidBrush}"></Setter>
+                <guidance:Settings x:Name="Grid2"
+                                   DataContext="{Binding}"
+                                   VerticalAlignment="Center" />
+
+                <!-- Language Switcher -->
+                <StackPanel HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Margin="0,14,20,0">
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center">
+                        <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
+                                   FontSize="13"
+                                   Text="&#xE774;"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,6,0" />
+                        <ComboBox ItemsSource="{Binding SettingsPageViewModel.Languages}"
+                                  SelectedValuePath="Key"
+                                  DisplayMemberPath="Value"
+                                  SelectedValue="{Binding SettingsPageViewModel.Language}"
+                                  MinHeight="32"
+                                  Height="32"
+                                  Width="168"
+                                  VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock HorizontalAlignment="Right"
+                               Margin="0,4,0,0"
+                               FontSize="11">
+                        <Hyperlink controls:HyperlinkHelper.IsOpenExternal="True"
+                                   NavigateUri="https://1remote.github.io/usage/misc/help-translation/">
+                            Can't find your language?
+                        </Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Footer Navigation Bar -->
+        <Border Grid.Row="2" Style="{StaticResource FluentDialogFooterBorderStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        MinWidth="96"
+                        HorizontalAlignment="Left"
+                        Click="ButtonPrevious_OnClick"
+                        Content="{DynamicResource Previous}">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource ButtonPrimaryStyle}">
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding Step}" Value="0">
-                                    <Setter Property="Background" Value="{DynamicResource AccentMidBrush}"></Setter>
+                                    <Setter Property="Visibility" Value="Collapsed" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
-                    </Border.Style>
-                </Border>
-                <Border CornerRadius="5" BorderBrush="Gray" BorderThickness="1"  Width="10" Height="10" Margin="5">
-                    <Border.Style>
-                        <Style TargetType="Border">
-                            <Setter Property="Background" Value="{DynamicResource PrimaryMidBrush}"></Setter>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Step}" Value="1">
-                                    <Setter Property="Background" Value="{DynamicResource AccentMidBrush}"></Setter>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Border.Style>
-                </Border>
-            </StackPanel>
+                    </Button.Style>
+                </Button>
 
-            <Button Padding="0 1 0 0" Width="80" Height="20"
-                               BorderThickness="1"
-                               Click="ButtonPrevious_OnClick"
-                               Content="{DynamicResource Previous}">
-                <Button.Style>
-                    <Style TargetType="Button" BasedOn="{StaticResource ButtonPrimaryStyle}">
-                        <Setter Property="HorizontalAlignment" Value="Left"></Setter>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Step}" Value="0">
-                                <Setter Property="Visibility" Value="Collapsed"></Setter>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-            </Button>
+                <!-- Step Indicator Pills -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <Border Height="6" CornerRadius="3" Margin="4,0">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Width" Value="6" />
+                                <Setter Property="Background" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Step}" Value="0">
+                                        <Setter Property="Width" Value="22" />
+                                        <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+                    <Border Height="6" CornerRadius="3" Margin="4,0">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Width" Value="6" />
+                                <Setter Property="Background" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Step}" Value="1">
+                                        <Setter Property="Width" Value="22" />
+                                        <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+                </StackPanel>
 
-            <Button Padding="0 1 0 0" Width="80" Height="20"
-                               HorizontalAlignment="Right"
-                               BorderThickness="1"
-                               Click="ButtonNext_OnClick"
-                               Content="{DynamicResource Next}">
-                <Button.Style>
-                    <Style TargetType="Button" BasedOn="{StaticResource ButtonPrimaryStyle}">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Step}" Value="1">
-                                <Setter Property="Visibility" Value="Collapsed"></Setter>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-            </Button>
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right">
+                    <Button MinWidth="96"
+                            Click="ButtonNext_OnClick"
+                            Content="{DynamicResource Next}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource ButtonAccentStyle}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Step}" Value="1">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
 
-            <Button Padding="0 1 0 0" Width="80" Height="20"
-                               HorizontalAlignment="Right"
-                               BorderThickness="1"
-                               Click="ButtonExit_OnClick"
-                               Content="{DynamicResource Done}">
-                <Button.Style>
-                    <Style TargetType="Button" BasedOn="{StaticResource ButtonPrimaryStyle}">
-                        <Setter Property="Visibility" Value="Collapsed"></Setter>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Step}" Value="1">
-                                <Setter Property="Visibility" Value="Visible"></Setter>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-            </Button>
-        </Grid>
-
-        <StackPanel Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top">
-            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal">
-                <TextBlock Margin="2" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center">Language:</TextBlock>
-                <ComboBox ItemsSource="{Binding SettingsPageViewModel.Languages}"
-                          SelectedValuePath="Key"
-                          DisplayMemberPath="Value" 
-                          SelectedValue="{Binding SettingsPageViewModel.Language}"
-                          HorizontalAlignment="Right"
-                          Foreground="{DynamicResource PrimaryTextBrush}"
-                          Background="{DynamicResource PrimaryMidBrush}"
-                          VerticalAlignment="Top"
-                          Height="20" Width="150" />
-            </StackPanel>
-            <TextBlock>
-                <Hyperlink controls:HyperlinkHelper.IsOpenExternal="True" NavigateUri="https://1remote.github.io/usage/misc/help-translation/" FontSize="10">
-                    <Hyperlink.Style>
-                        <Style TargetType="{x:Type Hyperlink}">
-                            <Setter Property="Foreground" Value="{DynamicResource AccentMidBrush}"></Setter>
-                            <Setter Property="TextBlock.TextDecorations" Value="{x:Null}"></Setter>
-                            <Style.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Foreground" Value="{DynamicResource AccentLightBrush}"></Setter>
-                                    <Setter Property="TextBlock.TextDecorations">
-                                        <Setter.Value>
-                                            <TextDecorationCollection>
-                                                <TextDecoration Location="Underline" />
-                                            </TextDecorationCollection>
-                                        </Setter.Value>
-                                    </Setter>
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Hyperlink.Style>
-                    Can't find your language?
-                </Hyperlink>
-            </TextBlock>
-        </StackPanel>
+                    <Button MinWidth="96"
+                            Click="ButtonExit_OnClick"
+                            Content="{DynamicResource Done}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource ButtonAccentStyle}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Step}" Value="1">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
     </Grid>
 </styles:WindowBase>

@@ -7,99 +7,121 @@
              xmlns:forms="clr-namespace:_1RM.View.Editor.Forms"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance forms:SerialFormViewModel}"
-             d:DesignHeight="1450" d:DesignWidth="800">
+             d:DesignHeight="600" d:DesignWidth="760">
     <StackPanel>
-        <StackPanel>
+        <!-- Connection -->
+        <TextBlock Style="{StaticResource FluentSectionTitleTextStyle}"
+                   Text="{DynamicResource 'Connection'}" />
 
-            <TextBlock Style="{StaticResource EditorGroupTextBlockTitle}" Text="{DynamicResource 'Connection'}"></TextBlock>
-
-            <Grid Style="{StaticResource EditorRowGrid}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource EditorRowGridTitle}" Text="Serial port"></TextBlock>
-                    <Grid Style="{StaticResource EditorRowGridInput}" Width="100">
-                        <controls:AutoCompleteComboBox Text="{Binding New.SerialPort, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True, ValidatesOnExceptions=True, ValidatesOnNotifyDataErrors=True}"
-                                                       Width="100"
-                                                       Tag="e.g. COM1"
-                                                       Selections="{Binding New.SerialPorts, Mode=OneTime}"/>
-                    </Grid>
-                    <TextBlock Style="{StaticResource EditorRowGridTitleFollowing}" Width="70" Text="Speed(bps)"></TextBlock>
-                    <Grid Style="{StaticResource EditorRowGridInput}">
-                        <controls:AutoCompleteComboBox Text="{Binding New.BitRate, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True, ValidatesOnExceptions=True, ValidatesOnNotifyDataErrors=True}"
-                                                       MinWidth="100" HorizontalAlignment="Left"
-                                                       Tag="e.g. 9600"
-                                                       Selections="{Binding New.BitRates, Mode=OneTime}"/>
-                    </Grid>
-                </StackPanel>
+        <Border Style="{StaticResource FluentCardStyle}">
+            <Grid MinHeight="32">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="156" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="140" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0"
+                           Text="Serial port"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"
+                           TextAlignment="Right" />
+                <controls:AutoCompleteComboBox Grid.Column="2"
+                                               Width="120"
+                                               Text="{Binding New.SerialPort, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True, ValidatesOnExceptions=True, ValidatesOnNotifyDataErrors=True}"
+                                               Tag="e.g. COM1"
+                                               Selections="{Binding New.SerialPorts, Mode=OneTime}" />
+                <TextBlock Grid.Column="3"
+                           Text="Speed(bps)"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           VerticalAlignment="Center"
+                           Margin="20,0,10,0" />
+                <controls:AutoCompleteComboBox Grid.Column="4"
+                                               Width="140"
+                                               Text="{Binding New.BitRate, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True, ValidatesOnExceptions=True, ValidatesOnNotifyDataErrors=True}"
+                                               Tag="e.g. 9600"
+                                               Selections="{Binding New.BitRates, Mode=OneTime}" />
             </Grid>
-        </StackPanel>
+        </Border>
 
-        <StackPanel>
-            <TextBlock Style="{StaticResource EditorGroupTextBlockTitle}" Text="{DynamicResource server_editor_group_title_advantage}"></TextBlock>
-            <!--<Grid Style="{StaticResource EditorRowGrid}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource EditorRowGridTitle}" Text="{DynamicResource server_editor_advantage_ssh_startup_auto_command}"></TextBlock>
-                    <Grid Style="{StaticResource EditorRowGridInput}">
-                        <TextBox Text="{Binding New.StartupAutoCommand, UpdateSourceTrigger=PropertyChanged}"
-                                                                  Tag="e.g. cd /home/user/Desktop/"></TextBox>
-                    </Grid>
-                </StackPanel>
-            </Grid>-->
+        <!-- Advanced Settings -->
+        <TextBlock Style="{StaticResource FluentSectionTitleTextStyle}"
+                   Text="{DynamicResource server_editor_group_title_advantage}" />
 
+        <Border Style="{StaticResource FluentCardStyle}">
+            <StackPanel>
+                <!-- Data bits -->
+                <Grid MinHeight="32" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="156" />
+                        <ColumnDefinition Width="20" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Data bits" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" TextAlignment="Right" />
+                    <ComboBox Grid.Column="2" Width="340" HorizontalAlignment="Left" SelectedItem="{Binding New.DataBits}" ItemsSource="{Binding New.DataBitsCollection}" />
+                </Grid>
 
+                <!-- Stop bits -->
+                <Grid MinHeight="32" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="156" />
+                        <ColumnDefinition Width="20" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Stop bits" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" TextAlignment="Right" />
+                    <ComboBox Grid.Column="2" Width="340" HorizontalAlignment="Left" SelectedItem="{Binding New.StopBits}" ItemsSource="{Binding New.StopBitsCollection}" />
+                </Grid>
 
+                <!-- Parity -->
+                <Grid MinHeight="32" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="156" />
+                        <ColumnDefinition Width="20" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Parity" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" TextAlignment="Right" />
+                    <ComboBox Grid.Column="2" Width="340" HorizontalAlignment="Left" SelectedItem="{Binding New.Parity}" ItemsSource="{Binding New.ParityCollection}" />
+                </Grid>
 
-            <Grid Style="{StaticResource EditorRowGrid}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource EditorRowGridTitle}" Text="Data bits"></TextBlock>
-                    <Grid Style="{StaticResource EditorRowGridInput}">
-                        <ComboBox SelectedItem="{Binding New.DataBits}" ItemsSource="{Binding New.DataBitsCollection}">
-                        </ComboBox>
-                    </Grid>
-                </StackPanel>
-            </Grid>
+                <!-- Flow control -->
+                <Grid MinHeight="32" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="156" />
+                        <ColumnDefinition Width="20" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Flow control" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" TextAlignment="Right" />
+                    <ComboBox Grid.Column="2" Width="340" HorizontalAlignment="Left" SelectedItem="{Binding New.FlowControl}" ItemsSource="{Binding New.FlowControlCollection}" />
+                </Grid>
 
-            <Grid Style="{StaticResource EditorRowGrid}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource EditorRowGridTitle}" Text="Stop bits"></TextBlock>
-                    <Grid Style="{StaticResource EditorRowGridInput}">
-                        <ComboBox SelectedItem="{Binding New.StopBits}" ItemsSource="{Binding New.StopBitsCollection}">
-                        </ComboBox>
-                    </Grid>
-                </StackPanel>
-            </Grid>
-
-            <Grid Style="{StaticResource EditorRowGrid}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource EditorRowGridTitle}" Text="Parity"></TextBlock>
-                    <Grid Style="{StaticResource EditorRowGridInput}">
-                        <ComboBox SelectedItem="{Binding New.Parity}" ItemsSource="{Binding New.ParityCollection}">
-                        </ComboBox>
-                    </Grid>
-                </StackPanel>
-            </Grid>
-
-            <Grid Style="{StaticResource EditorRowGrid}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource EditorRowGridTitle}" Text="Flow control"></TextBlock>
-                    <Grid Style="{StaticResource EditorRowGridInput}">
-                        <ComboBox SelectedItem="{Binding New.FlowControl}" ItemsSource="{Binding New.FlowControlCollection}">
-                        </ComboBox>
-                    </Grid>
-                </StackPanel>
-            </Grid>
-
-            <Grid Style="{StaticResource EditorRowGrid}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource EditorRowGridTitle}" Text="KiTTY Session"></TextBlock>
-                    <Grid Style="{StaticResource EditorRowGridInput}">
-                        <TextBox Text="{Binding New.ExternalKittySessionConfigPath, UpdateSourceTrigger=PropertyChanged}"
+                <!-- KiTTY Session -->
+                <Grid MinHeight="32">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="156" />
+                        <ColumnDefinition Width="20" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="KiTTY Session" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" TextAlignment="Right" />
+                    <Grid Grid.Column="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0"
+                                 FontFamily="{DynamicResource GlobalMonoFontFamily}"
+                                 Text="{Binding New.ExternalKittySessionConfigPath, UpdateSourceTrigger=PropertyChanged}"
                                  ToolTip="{DynamicResource server_editor_advantage_ssh_startup_auto_kitty_session_tip}"
-                                 Tag="{DynamicResource server_editor_advantage_ssh_startup_auto_kitty_session_tip}"
-                        ></TextBox>
+                                 Tag="{DynamicResource server_editor_advantage_ssh_startup_auto_kitty_session_tip}" />
+                        <Button Grid.Column="1"
+                                Margin="8,0,0,0"
+                                Style="{StaticResource ButtonPrimaryStyle}"
+                                Content="{DynamicResource Select}"
+                                Click="ButtonSelectSessionConfigFile_OnClick" />
                     </Grid>
-                    <Button VerticalAlignment="Stretch" Style="{StaticResource ButtonPrimaryStyle}" Margin="5 0 0 0" Content="{DynamicResource Select}" Click="ButtonSelectSessionConfigFile_OnClick"></Button>
-                </StackPanel>
-            </Grid>
-        </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
     </StackPanel>
 </UserControl>

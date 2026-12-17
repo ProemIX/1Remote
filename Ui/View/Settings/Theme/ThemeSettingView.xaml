@@ -1,149 +1,226 @@
 ﻿<UserControl x:Class="_1RM.View.Settings.Theme.ThemeSettingView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:_1RM.View.Settings.Theme"
-             xmlns:colorPickerWpf="clr-namespace:ColorPickerWPF;assembly=Shawn.Utils.Wpf"
-             xmlns:controls="clr-namespace:_1RM.Controls"
-             mc:Ignorable="d" 
+             mc:Ignorable="d"
+             Background="Transparent"
              d:DataContext="{d:DesignInstance local:ThemeSettingViewModel}"
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <ScrollViewer>
+             d:DesignHeight="600" d:DesignWidth="800">
 
-        <StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="32,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="760" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
 
-            <TextBlock Text="{DynamicResource Theme}" Style="{StaticResource BlockTitleColumn}" />
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="{DynamicResource Theme}"
+                           Style="{StaticResource FluentPageTitleTextStyle}" />
 
-            <Grid Style="{StaticResource GridOneRow}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Column1"></ColumnDefinition>
-                    <ColumnDefinition MinWidth="280" SharedSizeGroup="ThemeColumn2"></ColumnDefinition>
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Column3"></ColumnDefinition>
-                </Grid.ColumnDefinitions>
+                <!-- App Mode -->
+                <Border Style="{StaticResource FluentSettingsCardStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
 
-                <TextBlock Style="{StaticResource TextBlockTitleColumn}" Text="{DynamicResource Theme}"></TextBlock>
+                        <TextBlock Grid.Column="0"
+                                   FontFamily="{DynamicResource FluentIconFontFamily}"
+                                   FontSize="16"
+                                   Text="&#xE790;"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,16,0" />
 
-                <ComboBox Grid.Column="1"
-                          ItemsSource="{Binding ThemeList}"
-                          SelectedItem="{Binding ThemeName}">
-                </ComboBox>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="{DynamicResource Theme_AppMode}"
+                                       Style="{StaticResource FluentBodyStrongTextStyle}" />
+                            <TextBlock Text="{DynamicResource Theme_AppMode_Desc}"
+                                       Style="{StaticResource FluentCaptionTextStyle}"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
 
-                <Button Grid.Column="2" HorizontalAlignment="Left" Margin="5 0 0 0" Style="{StaticResource ButtonPrimaryStyle}" Content="{DynamicResource Reset}" Command="{Binding CmdResetTheme}"></Button>
-            </Grid>
+                        <ComboBox Grid.Column="2"
+                                  MinWidth="196"
+                                  VerticalAlignment="Center"
+                                  ItemsSource="{Binding ThemeOptions}"
+                                  SelectedValuePath="Key"
+                                  SelectedValue="{Binding ThemeName}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock FontFamily="{DynamicResource FluentIconFontFamily}"
+                                                   FontSize="13"
+                                                   Text="{Binding Glyph}"
+                                                   VerticalAlignment="Center"
+                                                   Margin="0,0,8,0" />
+                                        <TextBlock Text="{Binding DisplayName}"
+                                                   VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </Grid>
+                </Border>
 
+                <!-- Accent Color (Synced with Windows) -->
+                <Border Style="{StaticResource FluentSettingsCardStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
 
-            <TextBlock Text="{DynamicResource Custom}" Style="{StaticResource BlockTitleColumn}" />
+                        <TextBlock Grid.Column="0"
+                                   FontFamily="{DynamicResource FluentIconFontFamily}"
+                                   FontSize="16"
+                                   Text="&#xEF1F;"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,16,0" />
 
-            <Grid Width="450" HorizontalAlignment="Left">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="40"></RowDefinition>
-                    <RowDefinition Height="40"></RowDefinition>
-                    <RowDefinition Height="40"></RowDefinition>
-                    <RowDefinition Height="40"></RowDefinition>
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Column1"></ColumnDefinition>
-                    <ColumnDefinition Width="50"></ColumnDefinition>
-                    <ColumnDefinition></ColumnDefinition>
-                    <ColumnDefinition></ColumnDefinition>
-                    <ColumnDefinition></ColumnDefinition>
-                    <ColumnDefinition></ColumnDefinition>
-                </Grid.ColumnDefinitions>
-                <Grid.Resources>
-                    <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockBase}">
-                        <Setter Property="TextAlignment" Value="Center"></Setter>
-                        <Setter Property="VerticalAlignment" Value="Center"></Setter>
-                        <Setter Property="HorizontalAlignment" Value="Left"></Setter>
-                    </Style>
-                    <Style TargetType="{x:Type colorPickerWpf:ColorPickRowPopup}">
-                        <Setter Property="VerticalAlignment" Value="Center"></Setter>
-                        <Setter Property="HorizontalAlignment" Value="Left"></Setter>
-                        <Setter Property="HexVisible" Value="Collapsed"></Setter>
-                    </Style>
-                </Grid.Resources>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="{DynamicResource Theme_Accent_Title}"
+                                       Style="{StaticResource FluentBodyStrongTextStyle}" />
+                            <TextBlock Text="{DynamicResource Theme_Accent_Desc}"
+                                       Style="{StaticResource FluentCaptionTextStyle}"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
 
-                <TextBlock Grid.Row="0" Grid.Column="2" Text="{DynamicResource Normal}"></TextBlock>
-                <TextBlock Grid.Row="0" Grid.Column="3" Text="{DynamicResource Lighter}"></TextBlock>
-                <TextBlock Grid.Row="0" Grid.Column="4" Text="{DynamicResource Darker}"></TextBlock>
-                <TextBlock Grid.Row="0" Grid.Column="5" Text="{DynamicResource Font}"></TextBlock>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="20" Height="20"
+                                    CornerRadius="4"
+                                    Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    Margin="0,0,8,0"
+                                    SnapsToDevicePixels="True" />
+                            <Border Style="{StaticResource FluentBadgeBorderStyle}" Padding="8,3">
+                                <TextBlock Text="{DynamicResource Theme_Accent_Synced}"
+                                           Style="{StaticResource FluentCaptionTextStyle}"
+                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
 
-                <TextBlock Style="{StaticResource TextBlockTitleColumn}" Grid.Row="1" Grid.Column="0" Text="{DynamicResource Color1}"></TextBlock>
-                <colorPickerWpf:ColorPickRowPopup Grid.Row="1" Grid.Column="2" HexColor="{Binding PrimaryMidColor}" />
-                <colorPickerWpf:ColorPickRowPopup Grid.Row="1" Grid.Column="3" HexColor="{Binding PrimaryLightColor}" />
-                <colorPickerWpf:ColorPickRowPopup Grid.Row="1" Grid.Column="4" HexColor="{Binding PrimaryDarkColor}" />
-                <colorPickerWpf:ColorPickRowPopup Grid.Row="1" Grid.Column="5" HexColor="{Binding PrimaryTextColor}" />
+                <!-- Typography Section -->
+                <TextBlock Text="{DynamicResource Typography}"
+                           Style="{StaticResource FluentSectionTitleTextStyle}" />
 
-                <TextBlock Style="{StaticResource TextBlockTitleColumn}" Grid.Row="2" Grid.Column="0" Text="{DynamicResource Color2}"></TextBlock>
-                <colorPickerWpf:ColorPickRowPopup Grid.Row="2" Grid.Column="2" HexColor="{Binding AccentMidColor}" />
-                <colorPickerWpf:ColorPickRowPopup Grid.Row="2" Grid.Column="3" HexColor="{Binding AccentLightColor}" />
-                <colorPickerWpf:ColorPickRowPopup Grid.Row="2" Grid.Column="4" HexColor="{Binding AccentDarkColor}" />
-                <colorPickerWpf:ColorPickRowPopup Grid.Row="2" Grid.Column="5" HexColor="{Binding AccentTextColor}" />
+                <!-- Font Family -->
+                <Border Style="{StaticResource FluentSettingsCardStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
 
-                <TextBlock Style="{StaticResource TextBlockTitleColumn}" Grid.Row="3" Grid.Column="0" Text="{DynamicResource Background}"></TextBlock>
-                <colorPickerWpf:ColorPickRowPopup Grid.Row="3" Grid.Column="2" HexColor="{Binding BackgroundColor}" />
-                <colorPickerWpf:ColorPickRowPopup Grid.Row="3" Grid.Column="5" HexColor="{Binding BackgroundTextColor}" />
-            </Grid>
+                        <TextBlock Grid.Column="0"
+                                   FontFamily="{DynamicResource FluentIconFontFamily}"
+                                   FontSize="16"
+                                   Text="&#xE8D2;"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,16,0" />
 
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="{DynamicResource Theme_FontFamily}"
+                                       Style="{StaticResource FluentBodyStrongTextStyle}" />
+                            <TextBlock Text="{DynamicResource Theme_FontFamily_Desc}"
+                                       Style="{StaticResource FluentCaptionTextStyle}"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
 
+                        <ComboBox Grid.Column="2"
+                                  MinWidth="220"
+                                  MaxWidth="260"
+                                  VerticalAlignment="Center"
+                                  IsTextSearchEnabled="True"
+                                  TextSearch.TextPath="DisplayName"
+                                  ItemsSource="{Binding FontFamilyOptions}"
+                                  SelectedValuePath="Value"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectedValue="{Binding FontFamily}" />
+                    </Grid>
+                </Border>
 
-            <TextBlock Text="Font" Style="{StaticResource BlockTitleColumn}" />
+                <!-- Font Size -->
+                <Border Style="{StaticResource FluentSettingsCardStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
 
-            <Grid Style="{StaticResource GridOneRow}">
-                <Grid.Resources>
-                    <Style x:Key="YaHeiComboBoxItemStyle" TargetType="ComboBoxItem" BasedOn="{StaticResource ComboBoxItemAccentStyle}">
-                        <Setter Property="FontFamily" Value="Microsoft YaHei"></Setter>
-                    </Style>
-                    <Style TargetType="ComboBox" BasedOn="{StaticResource ComboBoxAccentStyle}">
-                        <Setter Property="FontFamily" Value="Microsoft YaHei"></Setter>
-                        <Setter Property="ItemContainerStyle" Value="{StaticResource YaHeiComboBoxItemStyle}" />
-                    </Style>
-                </Grid.Resources>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Column1"></ColumnDefinition>
-                    <ColumnDefinition MinWidth="280" MaxWidth="500" SharedSizeGroup="GeneralColumn2"></ColumnDefinition>
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Column3"></ColumnDefinition>
-                </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource TextBlockTitleColumn}" Text="Font family" FontFamily="Microsoft YaHei"></TextBlock>
+                        <TextBlock Grid.Column="0"
+                                   FontFamily="{DynamicResource FluentIconFontFamily}"
+                                   FontSize="16"
+                                   Text="&#xE8E8;"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,16,0" />
 
-                <ComboBox Grid.Column="1" MinWidth="200" HorizontalAlignment="Left"
-                          IsEditable="True" IsTextSearchEnabled="True"
-                          FontFamily="Microsoft YaHei"
-                          ItemsSource="{Binding FontFamilies}"
-                          SelectedItem="{Binding FontFamily}"
-                          >
-                </ComboBox>
-            </Grid>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="{DynamicResource Theme_FontSize}"
+                                       Style="{StaticResource FluentBodyStrongTextStyle}" />
+                            <TextBlock Text="{DynamicResource Theme_FontSize_Desc}"
+                                       Style="{StaticResource FluentCaptionTextStyle}"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
 
-            <Grid Style="{StaticResource GridOneRow}">
-                <Grid.Resources>
-                    <Style x:Key="YaHeiComboBoxItemStyle" TargetType="ComboBoxItem" BasedOn="{StaticResource ComboBoxItemAccentStyle}">
-                        <Setter Property="FontFamily" Value="Microsoft YaHei"></Setter>
-                    </Style>
-                    <Style TargetType="ComboBox" BasedOn="{StaticResource ComboBoxAccentStyle}">
-                        <Setter Property="FontFamily" Value="Microsoft YaHei"></Setter>
-                        <Setter Property="ItemContainerStyle" Value="{StaticResource YaHeiComboBoxItemStyle}" />
-                    </Style>
-                </Grid.Resources>
+                        <ComboBox Grid.Column="2"
+                                  MinWidth="160"
+                                  VerticalAlignment="Center"
+                                  ItemsSource="{Binding FontSizeOptions}"
+                                  DisplayMemberPath="Name"
+                                  SelectedItem="{Binding FontSize}" />
+                    </Grid>
+                </Border>
 
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Column1"></ColumnDefinition>
-                    <ColumnDefinition MinWidth="280" MaxWidth="500" SharedSizeGroup="GeneralColumn2"></ColumnDefinition>
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Column3"></ColumnDefinition>
-                </Grid.ColumnDefinitions>
-                <TextBlock Style="{StaticResource TextBlockTitleColumn}" Text="Font size" FontFamily="Microsoft YaHei"></TextBlock>
+                <!-- Reset -->
+                <Border Style="{StaticResource FluentSettingsCardStyle}" Margin="0,12,0,4">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
 
-                <ComboBox Grid.Column="1" MinWidth="200" HorizontalAlignment="Left" 
-                          IsEditable="False"
-                          SelectedItem="{Binding FontSize}" 
-                          ItemsSource="{Binding FontSizeOptions}"
-                          DisplayMemberPath="Name"
-                          FontFamily="Microsoft YaHei">
-                </ComboBox>
-            </Grid>
-        </StackPanel>
+                        <TextBlock Grid.Column="0"
+                                   FontFamily="{DynamicResource FluentIconFontFamily}"
+                                   FontSize="16"
+                                   Text="&#xE72C;"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,16,0" />
 
-        </ScrollViewer>
-    </Grid>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="{DynamicResource Theme_Reset_Title}"
+                                       Style="{StaticResource FluentBodyStrongTextStyle}" />
+                            <TextBlock Text="{DynamicResource Theme_Reset_Desc}"
+                                       Style="{StaticResource FluentCaptionTextStyle}"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
+
+                        <Button Grid.Column="2"
+                                Style="{StaticResource ButtonPrimaryStyle}"
+                                MinWidth="96"
+                                VerticalAlignment="Center"
+                                Content="{DynamicResource Reset}"
+                                Command="{Binding CmdResetTheme}" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
 </UserControl>

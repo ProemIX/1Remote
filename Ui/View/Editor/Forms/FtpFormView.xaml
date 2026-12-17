@@ -7,71 +7,92 @@
              xmlns:s="https://github.com/canton7/Stylet"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance forms1:FtpFormViewModel}"
-             d:DesignHeight="1450" d:DesignWidth="800">
+             d:DesignHeight="700" d:DesignWidth="760">
     <StackPanel>
+        <TextBlock Style="{StaticResource FluentSectionTitleTextStyle}"
+                   Text="{DynamicResource 'Connection'}" />
 
-        <TextBlock Style="{StaticResource EditorGroupTextBlockTitle}" Text="{DynamicResource 'Connection'}"></TextBlock>
-
-        <Grid Style="{StaticResource EditorRowGrid}">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Style="{StaticResource EditorRowGridTitle}" Text="{DynamicResource Hostname}"></TextBlock>
-                <Grid Style="{StaticResource EditorRowGridInput}">
-                    <TextBox Text="{Binding New.Address, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True, ValidatesOnExceptions=True, ValidatesOnNotifyDataErrors=True}"
-                                                                  Tag="e.g. 192.168.0.101"></TextBox>
+        <Border Style="{StaticResource FluentCardStyle}">
+            <StackPanel>
+                <!-- Hostname & Port -->
+                <Grid MinHeight="32" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="156" />
+                        <ColumnDefinition Width="20" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="96" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="{DynamicResource Hostname}"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Right"
+                               TextAlignment="Right" />
+                    <TextBox Grid.Column="2"
+                             Text="{Binding New.Address, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True, ValidatesOnExceptions=True, ValidatesOnNotifyDataErrors=True}"
+                             Tag="e.g. 192.168.0.101" />
+                    <TextBlock Grid.Column="3"
+                               Text="{DynamicResource Port}"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               VerticalAlignment="Center"
+                               Margin="18,0,10,0" />
+                    <TextBox Grid.Column="4"
+                             Text="{Binding New.Port, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True, ValidatesOnExceptions=True, ValidatesOnNotifyDataErrors=True}"
+                             InputMethod.IsInputMethodEnabled="False"
+                             InputScope="Number" />
                 </Grid>
-                <TextBlock Style="{StaticResource EditorRowGridTitleFollowing}" Width="60" Text="{DynamicResource Port}"></TextBlock>
-                <Grid Style="{StaticResource EditorRowGridInput}">
-                    <TextBox Text="{Binding New.Port, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True, ValidatesOnExceptions=True, ValidatesOnNotifyDataErrors=True}"
-                                 MinWidth="50" HorizontalAlignment="Left"
-                                 InputMethod.IsInputMethodEnabled="False"
-                                 InputScope="Number"
-                                 ></TextBox>
-                </Grid>
-            </StackPanel>
-        </Grid>
 
-
-        <Grid Style="{StaticResource EditorRowGrid}">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Style="{StaticResource EditorRowGridTitle}" Text="{DynamicResource 'Availability detection'}"></TextBlock>
-                <Grid Style="{StaticResource EditorRowGridInput}">
-                    <CheckBox Content="{DynamicResource 'Check if address is available before connect'}" 
+                <!-- Availability detection -->
+                <Grid MinHeight="32">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="156" />
+                        <ColumnDefinition Width="20" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="{DynamicResource 'Availability detection'}"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Right"
+                               TextAlignment="Right"
+                               TextWrapping="Wrap" />
+                    <CheckBox Grid.Column="2"
+                              Content="{DynamicResource 'Check if address is available before connect'}"
                               IsChecked="{Binding New.IsPingBeforeConnect}"
-                              Margin="0 5 0 0"></CheckBox>
+                              VerticalAlignment="Center" />
                 </Grid>
             </StackPanel>
-        </Grid>
+        </Border>
 
-        <!--<Grid Style="{StaticResource EditorRowGrid}" Name="GridUserName">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Style="{StaticResource EditorRowGridTitle}" Text="{DynamicResource User}"></TextBlock>
-                <Grid Style="{StaticResource EditorRowGridInput}">
-                    <TextBox Text="{Binding New.UserName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True, ValidatesOnExceptions=True, ValidatesOnNotifyDataErrors=True}"></TextBox>
+        <ContentControl s:View.Model="{Binding CredentialViewModel}" />
+        <ContentControl s:View.Model="{Binding AlternativeCredentialListViewModel}" />
+
+        <StackPanel Visibility="{Binding New.SelectedRunnerIsInternalRunner, Converter={StaticResource ConverterBool2Visible}}">
+            <TextBlock Style="{StaticResource FluentSectionTitleTextStyle}"
+                       Text="{DynamicResource server_editor_group_title_advantage}" />
+            <Border Style="{StaticResource FluentCardStyle}">
+                <Grid MinHeight="32">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="156" />
+                        <ColumnDefinition Width="20" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="{DynamicResource server_editor_advantage_sftp_startup_path}"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Right"
+                               TextAlignment="Right"
+                               TextWrapping="Wrap" />
+                    <TextBox Grid.Column="2"
+                             Width="340"
+                             HorizontalAlignment="Left"
+                             FontFamily="{DynamicResource GlobalMonoFontFamily}"
+                             Text="{Binding New.StartupPath, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="e.g. /home/user/Desktop" />
                 </Grid>
-            </StackPanel>
-        </Grid>
-
-        <Grid Name="GridPwd" Style="{StaticResource EditorRowGrid}">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Style="{StaticResource EditorRowGridTitle}" Text="{DynamicResource Password}"></TextBlock>
-                <Grid Style="{StaticResource EditorRowGridInput}">
-                    <controls:PasswordInput Height="28" Password="{Binding New.Password, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True, ValidatesOnExceptions=True, ValidatesOnNotifyDataErrors=True}"/>
-                </Grid>
-                <CheckBox Margin="5 0 0 0" Content="{DynamicResource 'Ask for password when open connect'}" IsChecked="{Binding New.AskPasswordWhenConnect}"></CheckBox>
-            </StackPanel>
-        </Grid>-->
-
-        <ContentControl s:View.Model="{Binding CredentialViewModel}"></ContentControl>
-        <ContentControl s:View.Model="{Binding AlternativeCredentialListViewModel}"></ContentControl>
-
-        <Grid Style="{StaticResource EditorRowGrid}" Visibility="{Binding New.SelectedRunnerIsInternalRunner, Converter={StaticResource ConverterBool2Visible}}">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Style="{StaticResource EditorRowGridTitle}" Text="{DynamicResource server_editor_advantage_sftp_startup_path}"></TextBlock>
-                <Grid Style="{StaticResource EditorRowGridInput}">
-                    <TextBox Text="{Binding New.StartupPath, UpdateSourceTrigger=PropertyChanged}"
-                             Tag="e.g. /home/user/Desktop"></TextBox>
-                </Grid>
-            </StackPanel>
-        </Grid>
+            </Border>
+        </StackPanel>
     </StackPanel>
 </UserControl>

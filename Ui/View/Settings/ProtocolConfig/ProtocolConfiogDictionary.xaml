@@ -3,40 +3,33 @@
                     xmlns:controls="clr-namespace:_1RM.Controls">
 
     <Style x:Key="GridOneRow" TargetType="Grid">
-        <Setter Property="Height" Value="Auto"></Setter>
-        <Setter Property="MinWidth" Value="300"></Setter>
-        <Setter Property="MinHeight" Value="30"></Setter>
-        <Setter Property="Margin">
-            <Setter.Value>
-                <Thickness Bottom="15"></Thickness>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Height" Value="Auto" />
+        <Setter Property="MinWidth" Value="300" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Margin" Value="0,0,0,12" />
     </Style>
 
     <Style x:Key="TextBlockTitleColumn" TargetType="TextBlock" BasedOn="{StaticResource TextBlockBase}">
-        <Setter Property="VerticalAlignment" Value="Center"></Setter>
-        <Setter Property="HorizontalAlignment" Value="Right"></Setter>
-        <Setter Property="TextAlignment" Value="Right"></Setter>
-        <Setter Property="TextWrapping" Value="Wrap"></Setter>
-        <Setter Property="Width" Value="100"></Setter>
-        <Setter Property="Margin" Value="20 0 10 0"></Setter>
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Width" Value="120" />
+        <Setter Property="Margin" Value="0,0,16,0" />
     </Style>
 
     <Style x:Key="Block" TargetType="Grid">
-        <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"></Setter>
-        <Setter Property="Width" Value="520"></Setter>
-        <Setter Property="HorizontalAlignment" Value="Left"></Setter>
-        <Setter Property="Margin" Value="15 10 20 10"></Setter>
-        <!--<Setter Property="Effect">
-            <Setter.Value>
-                <DropShadowEffect BlurRadius="10" Opacity="0.5" ShadowDepth="5"></DropShadowEffect>
-            </Setter.Value>
-        </Setter>-->
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Margin" Value="0,0,0,12" />
     </Style>
 
     <Style TargetType="controls:BindableAvalonEditor">
-        <Setter Property="MinWidth" Value="100"></Setter>
-        <Setter Property="MaxWidth" Value="290"></Setter>
-        <Setter Property="HorizontalAlignment" Value="Left"></Setter>
+        <Setter Property="MinWidth" Value="120" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalMonoFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource GlobalFontSizeBody}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
     </Style>
 </ResourceDictionary>

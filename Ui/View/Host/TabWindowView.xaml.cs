@@ -21,7 +21,7 @@ namespace _1RM.View.Host
 {
     public partial class TabWindowView
     {
-        public const double TITLE_BAR_HEIGHT = 30;
+        public const double TITLE_BAR_HEIGHT = 36;
 
         /// <summary>
         /// True when this window was created by Dragablz to host a dragged-out tab.
