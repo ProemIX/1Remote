@@ -21,7 +21,9 @@
                        ResizeMode="{Binding WindowResizeMode}"
                        Title="{Binding Title}" Height="600" Width="800">
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="0"
+        <!-- CaptionHeight(30) + ResizeBorderThickness.Top(6) = TITLE_BAR_HEIGHT(36) in Normal state;
+             TabWindowView updates CaptionHeight to 36 when Maximized. -->
+        <WindowChrome CaptionHeight="30"
                       GlassFrameThickness="0"
                       ResizeBorderThickness="6"
                       UseAeroCaptionButtons="False" />
@@ -93,6 +95,7 @@
                 <Setter Property="VerticalContentAlignment" Value="Stretch" />
                 <Setter Property="Height" Value="{x:Static host:TabWindowView.TITLE_BAR_HEIGHT}" />
                 <Setter Property="VerticalAlignment" Value="Bottom" />
+                <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type dragablz:DragablzItem}">
@@ -343,12 +346,11 @@
 
                             <Grid Width="22" Height="{x:Static host:TabWindowView.TITLE_BAR_HEIGHT}"
                                   Background="Transparent"
-                                  VerticalAlignment="Center"
-                                  MouseDown="WinTitleBar_OnPreviewMouseDown"
-                                  PreviewMouseMove="WinTitleBar_OnPreviewMouseMove">
+                                  VerticalAlignment="Center">
                                 <Image Width="16" Height="16"
                                        Source="/Resources/Image/Logo/logo32.png"
                                        RenderOptions.BitmapScalingMode="HighQuality"
+                                       IsHitTestVisible="False"
                                        VerticalAlignment="Center"
                                        HorizontalAlignment="Center" />
                             </Grid>
@@ -376,6 +378,7 @@
                                         Margin="4,4,4,0"
                                         VerticalAlignment="Center"
                                         HorizontalAlignment="Left"
+                                        WindowChrome.IsHitTestVisibleInChrome="True"
                                         Visibility="{Binding SettingsPage.LauncherSettingViewModel.LauncherEnabled, Converter={StaticResource ConverterBool2Visible}}"
                                         Style="{StaticResource FluentCompactIconButtonStyle}"
                                         FontSize="12"
@@ -383,8 +386,6 @@
                                         Content="&#xE710;" />
 
                                 <Grid Grid.Column="1"
-                                      MouseDown="WinTitleBar_OnPreviewMouseDown"
-                                      PreviewMouseMove="WinTitleBar_OnPreviewMouseMove"
                                       Background="Transparent" />
                             </Grid>
 
@@ -485,6 +486,7 @@
                                     <dragablz:DragablzItemsControl x:Name="PART_HeaderItemsControl"
                                                                    Style="{StaticResource DragablzTabHeaderItemHolderStryle}"
                                                                    Grid.Column="1"
+                                                                   WindowChrome.IsHitTestVisibleInChrome="True"
                                                                    ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Items}"
                                                                    ItemContainerStyle="{TemplateBinding ItemContainerStyle}"
                                                                    ItemsOrganiser="{TemplateBinding HeaderItemsOrganiser}"
@@ -509,6 +511,7 @@
                                     <Button Content="Add"
                                             x:Name="DefaultAddButton"
                                             Grid.Column="2"
+                                            WindowChrome.IsHitTestVisibleInChrome="True"
                                             Command="{x:Static dragablz:TabablzControl.AddItemCommand}"
                                             Visibility="{TemplateBinding ShowDefaultAddButton, Converter={StaticResource BooleanToVisibilityConverter}}" />
 
@@ -517,7 +520,8 @@
                                                     ContentStringFormat="{TemplateBinding HeaderSuffixContentStringFormat}"
                                                     ContentTemplate="{TemplateBinding HeaderSuffixContentTemplate}"
                                                     ContentTemplateSelector="{TemplateBinding HeaderSuffixContentTemplateSelector}"
-                                                    HorizontalAlignment="Stretch" />
+                                                    HorizontalAlignment="Stretch"
+                                                    HorizontalContentAlignment="Stretch" />
 
                                     <!--Slim MarkColor top border accent when active server has a ColorHex-->
                                     <Border Grid.Column="0" Grid.ColumnSpan="4"
@@ -711,7 +715,8 @@
                     Content="&#xE8BB;" />
         </StackPanel>
 
-        <Grid Background="{DynamicResource SmokeFillColorDefaultBrush}">
+        <Grid Background="{DynamicResource SmokeFillColorDefaultBrush}"
+              WindowChrome.IsHitTestVisibleInChrome="True">
             <Grid.Style>
                 <Style TargetType="Grid">
                     <Setter Property="Visibility" Value="Visible" />

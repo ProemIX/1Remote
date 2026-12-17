@@ -38,17 +38,24 @@ namespace _1RM.Utils.Fluent
         private const int DWMWA_SYSTEMBACKDROP_TYPE = 38;
 
         private const int WM_SIZE = 0x0005;
+        private const int WM_ACTIVATE = 0x0006;
         private const int WM_SETTINGCHANGE = 0x001A;
         private const int WM_NCHITTEST = 0x0084;
         private const int WM_NCLBUTTONDOWN = 0x00A1;
         private const int WM_NCLBUTTONUP = 0x00A2;
         private const int WM_NCRBUTTONDOWN = 0x00A4;
         private const int WM_NCRBUTTONUP = 0x00A5;
+        // Undocumented UxTheme messages that paint classic non-client caption buttons / border
+        // when DWM non-client rendering is disabled (GlassFrameThickness=0) and e.g. EnableMenuItem runs.
+        private const int WM_NCUAHDRAWCAPTION = 0x00AE;
+        private const int WM_NCUAHDRAWFRAME = 0x00AF;
         private const int WM_NCMOUSELEAVE = 0x02A2;
         private const int WM_MOUSELEAVE = 0x02A3;
         private const int WM_THEMECHANGED = 0x031A;
         private const int WM_DWMCOMPOSITIONCHANGED = 0x031E;
         private const int HTMAXBUTTON = 9;
+        private const uint TME_LEAVE = 0x00000002;
+        private const uint TME_NONCLIENT = 0x00000010;
 
         private static readonly object TrackedLock = new();
         private static readonly List<WeakReference<Window>> TrackedWindows = new();
@@ -114,11 +121,11 @@ namespace _1RM.Utils.Fluent
         public static bool GetIsCaptionPressed(DependencyObject obj) => (bool)obj.GetValue(IsCaptionPressedProperty);
         public static void SetIsCaptionPressed(DependencyObject obj, bool value) => obj.SetValue(IsCaptionPressedProperty, value);
 
-        private static readonly DependencyProperty HookAttachedProperty = DependencyProperty.RegisterAttached(
-            "HookAttached",
-            typeof(bool),
+        private static readonly DependencyProperty HookDelegateProperty = DependencyProperty.RegisterAttached(
+            "HookDelegate",
+            typeof(HwndSourceHook),
             typeof(FluentWindowHelper),
-            new PropertyMetadata(false));
+            new PropertyMetadata(null));
 
         #endregion
 
@@ -168,6 +175,9 @@ namespace _1RM.Utils.Fluent
                 {
                     SetSnapLayoutMaximizeButton(window, btn);
                 }
+                // Re-attach so our hook sits ahead of WindowChromeWorker (HwndSource invokes hooks LIFO),
+                // allowing HTMAXBUTTON (Win11 Snap Layouts) and the lParam overflow guard to run first.
+                AttachHook(window, promoteToFront: true);
                 ApplyWindowAppearance(window);
 
                 // WPF sizes SizeToContent windows with default non-client frame metrics before
@@ -351,18 +361,25 @@ namespace _1RM.Utils.Fluent
             }
         }
 
-        private static void AttachHook(Window window)
+        private static void AttachHook(Window window, bool promoteToFront = false)
         {
-            if ((bool)window.GetValue(HookAttachedProperty))
-                return;
-
             var source = PresentationSource.FromVisual(window) as HwndSource;
             if (source == null)
                 return;
 
-            window.SetValue(HookAttachedProperty, true);
+            if (window.GetValue(HookDelegateProperty) is HwndSourceHook existing)
+            {
+                if (promoteToFront)
+                {
+                    source.RemoveHook(existing);
+                    source.AddHook(existing);
+                }
+                return;
+            }
+
             var hook = new HwndSourceHook((IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled) =>
                 WndProc(window, hwnd, msg, wParam, lParam, ref handled));
+            window.SetValue(HookDelegateProperty, hook);
             source.AddHook(hook);
 
             window.Closed += (_, _) =>
@@ -375,6 +392,7 @@ namespace _1RM.Utils.Fluent
                 {
                     // ignored
                 }
+                window.ClearValue(HookDelegateProperty);
             };
         }
 
@@ -400,6 +418,15 @@ namespace _1RM.Utils.Fluent
                 case WM_DWMCOMPOSITIONCHANGED:
                 case WM_THEMECHANGED:
                     window.Dispatcher.BeginInvoke(() => ApplyWindowAppearance(window));
+                    break;
+
+                case WM_NCUAHDRAWCAPTION:
+                case WM_NCUAHDRAWFRAME:
+                    if (!window.AllowsTransparency)
+                    {
+                        handled = true;
+                        return IntPtr.Zero;
+                    }
                     break;
 
                 case WM_SIZE:
@@ -440,7 +467,17 @@ namespace _1RM.Utils.Fluent
                                     bool inside = pt.X >= 0 && pt.X <= maxBtn.ActualWidth && pt.Y >= 0 && pt.Y <= maxBtn.ActualHeight;
                                     if (inside)
                                     {
-                                        SetIsCaptionHovered(maxBtn, true);
+                                        if (!GetIsCaptionHovered(maxBtn))
+                                        {
+                                            SetIsCaptionHovered(maxBtn, true);
+                                            var tme = new TRACKMOUSEEVENT
+                                            {
+                                                cbSize = (uint)Marshal.SizeOf<TRACKMOUSEEVENT>(),
+                                                dwFlags = TME_LEAVE | TME_NONCLIENT,
+                                                hwndTrack = hwnd
+                                            };
+                                            _ = TrackMouseEvent(ref tme);
+                                        }
                                         handled = true;
                                         return new IntPtr(HTMAXBUTTON);
                                     }
@@ -524,6 +561,18 @@ namespace _1RM.Utils.Fluent
                     }
                     break;
 
+                case WM_ACTIVATE:
+                    if ((wParam.ToInt64() & 0xFFFF) == 0)
+                    {
+                        var maxBtn = GetSnapLayoutMaximizeButton(window);
+                        if (maxBtn != null)
+                        {
+                            SetIsCaptionHovered(maxBtn, false);
+                            SetIsCaptionPressed(maxBtn, false);
+                        }
+                    }
+                    break;
+
                 case WM_NCMOUSELEAVE:
                 case WM_MOUSELEAVE:
                     {
@@ -577,6 +626,18 @@ namespace _1RM.Utils.Fluent
 
         [DllImport("dwmapi.dll")]
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct TRACKMOUSEEVENT
+        {
+            public uint cbSize;
+            public uint dwFlags;
+            public IntPtr hwndTrack;
+            public uint dwHoverTime;
+        }
+
+        [DllImport("user32.dll")]
+        private static extern bool TrackMouseEvent(ref TRACKMOUSEEVENT lpEventTrack);
 
         [DllImport("dwmapi.dll")]
         private static extern int DwmExtendFrameIntoClientArea(IntPtr hWnd, ref MARGINS pMarInset);

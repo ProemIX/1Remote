@@ -97,6 +97,7 @@ namespace _1RM.View.Host
 
                 StateChanged += delegate
                 {
+                    UpdateWindowChromeCaptionHeight();
                     if (this.WindowState == WindowState.Minimized)
                     {
                         Vm?.SelectedItem?.Content?.ToggleAutoResize(false);
@@ -164,6 +165,7 @@ namespace _1RM.View.Host
                 {
                     this.WindowState = IoC.Get<LocalityService>().TabWindowState;
                 }
+                UpdateWindowChromeCaptionHeight();
             };
         }
 
@@ -203,12 +205,55 @@ namespace _1RM.View.Host
             this.Icon = icon.Clone();
         }
 
+        private void UpdateWindowChromeCaptionHeight()
+        {
+            var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
+            if (chrome == null || chrome.IsFrozen) return;
+            double target = this.WindowState == WindowState.Maximized
+                ? TITLE_BAR_HEIGHT
+                : Math.Max(0, TITLE_BAR_HEIGHT - chrome.ResizeBorderThickness.Top);
+            if (Math.Abs(chrome.CaptionHeight - target) > 0.1)
+            {
+                chrome.CaptionHeight = target;
+            }
+        }
+
         private IntPtr AdditionalWndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
         {
             const int WM_GETICON = 0x007F;
+            const int WM_NCLBUTTONDBLCLK = 0x00A3;
+            const int WM_EXITSIZEMOVE = 0x0232;
+            const int HTCAPTION = 2;
             const int ICON_BIG = 1;
             const int ICON_SMALL = 0;
             // const int ICON_SMALL2 = 2;
+
+            if (msg == WM_NCLBUTTONDBLCLK && wParam.ToInt64() == HTCAPTION)
+            {
+                if (Vm?.SelectedItem?.Content.CanResizeNow() == false)
+                {
+                    handled = true;
+                }
+                return IntPtr.Zero;
+            }
+
+            if (msg == WM_EXITSIZEMOVE)
+            {
+                if (this.WindowState == WindowState.Normal)
+                {
+                    IoC.Get<LocalityService>().TabWindowTop = this.Top;
+                    IoC.Get<LocalityService>().TabWindowLeft = this.Left;
+                    SaveCurrentScreenInfo();
+                }
+                Dispatcher.InvokeAsync(() =>
+                {
+                    if (IsLoaded && GetForegroundWindow() == _tabWindowHandle)
+                    {
+                        FocusOnTabContent();
+                    }
+                }, DispatcherPriority.Background);
+                return IntPtr.Zero;
+            }
 
             if (msg == WM_GETICON)
             {
